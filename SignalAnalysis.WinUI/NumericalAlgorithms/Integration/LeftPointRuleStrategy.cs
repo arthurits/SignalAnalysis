@@ -34,7 +34,7 @@ public sealed class LeftPointRuleStrategy : IIntegrationStrategy
     }
 
     /// <summary>
-    /// Computes the integral estimate from uniformly sampled values.
+    /// Computes the integral estimate from uniformly sampled values using the left-point rule
     /// </summary>
     /// <remarks>The result is the sum of the sample values, or their absolute values when requested,
     /// multiplied by the sampling interval.</remarks>
@@ -48,14 +48,14 @@ public sealed class LeftPointRuleStrategy : IIntegrationStrategy
         var result = 0.0;
         int n = samples.Length;
 
-        if (n == 0)
+        if (n < 2)
         {
             return 0.0;
         }
         
         double step = 1.0 / samplingFrequency;
 
-        for (int j = 0; j < n; j++)
+        for (int j = 0; j < n - 1; j++)
         {
             result += absoluteIntegral ? Math.Abs(samples[j]) : samples[j];
         }
