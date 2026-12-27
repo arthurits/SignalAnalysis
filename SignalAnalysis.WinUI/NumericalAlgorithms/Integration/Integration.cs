@@ -226,7 +226,7 @@ internal static class Integration
     /// <param name="points">The number of samples.</param>
     /// <param name="method">The <see cref="IntegrationMethod"> used to determine the required sample count.</param>
     /// <returns>The number of segments to add, or zero when fewer than two samples are provided.</returns>
-    private static int PaddingQuantityForSamples(int points, IntegrationMethod method = IntegrationMethod.TrapezoidalUniformRule)
+    public static int PaddingQuantityForSamples(int points, IntegrationMethod method = IntegrationMethod.TrapezoidalUniformRule)
     {
         if (points < 2)
             return 0;
