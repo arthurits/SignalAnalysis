@@ -41,7 +41,7 @@ public sealed class MidPointRuleStrategy : IIntegrationStrategy
     /// <param name="samples">The sampled values used to calculate the integral.</param>
     /// <param name="samplingFrequency">The number of samples per unit of time.</param>
     /// <param name="absoluteIntegral">Whether to integrate the absolute value of each sample.</param>
-    /// <returns>The estimated integral, or zero when no samples are provided.</returns>
+    /// <returns>The estimated integral or zero when no samples are provided.</returns>
     public double ComputeFromSamples(ReadOnlySpan<double> samples, double samplingFrequency, bool absoluteIntegral)
     {
 
