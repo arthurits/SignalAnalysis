@@ -5,8 +5,8 @@ using System.Collections.ObjectModel;
 namespace SignalAnalysis.NumericalAlgorithms;
 
 /// <summary>
-/// Fachada pública que expone las sobrecargas para derivar funciones y arrays.
-/// Internamente delega a estrategias concretas.
+/// Class exposing overloads for deriving functions and arrays.
+/// Internally delegates to concrete strategies.
 /// </summary>
 internal static class Derivative
 {

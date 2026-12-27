@@ -1,7 +1,7 @@
 ﻿namespace SignalAnalysis.Contracts.Numerical;
 
 /// <summary>
-/// Contrato para una estrategia de derivada numérica.
+/// Contract for derivative strategies.
 /// </summary>
 public interface IDerivativeStrategy
 {
@@ -11,8 +11,8 @@ public interface IDerivativeStrategy
     double[] Compute(Func<double, double> f, double lowerLimit, double upperLimit, int segments);
 
     /// <summary>
-    /// Calcula la derivada a partir de muestras discretas uniformes.
-    /// El resultado tiene la misma longitud que samples.
+    /// Computes the derivative from discrete uniform samples.
+    /// The result has the same length as samples.
     /// </summary>
     double[] ComputeFromSamples(ReadOnlySpan<double> samples, double samplingFrequency);
 }
