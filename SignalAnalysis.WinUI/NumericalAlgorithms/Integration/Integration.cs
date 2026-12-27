@@ -1,12 +1,37 @@
-﻿using SignalAnalysis.Enumerations;
+﻿using SignalAnalysis.Contracts.Numerical;
+using SignalAnalysis.Enumerations;
+using SignalAnalysis.NumericalAlgorithms;
+using System.Collections.ObjectModel;
 
 namespace SignalAnalysis;
 
 /// <summary>
 /// Numerical integration algorithms. Data is expected to be uniformly spaced.
 /// </summary>
-public static class Integration
+internal static class Integration
 {
+
+    private static readonly IReadOnlyDictionary<IntegrationMethod, IIntegrationStrategy> _strategies =
+        new ReadOnlyDictionary<IntegrationMethod, IIntegrationStrategy>(
+            new Dictionary<IntegrationMethod, IIntegrationStrategy>
+            {
+                { IntegrationMethod.LeftPointRule, new LeftPointRuleStrategy() },
+                { IntegrationMethod.MidPointRule, new MidPointRuleStrategy() },
+                { IntegrationMethod.RightPointRule, new RightPointRuleStrategy() },
+                { IntegrationMethod.TrapezoidRule, new TrapezoidRuleStrategy() },
+                { IntegrationMethod.SimpsonRule3, new SimpsonRule3Strategy() },
+                { IntegrationMethod.SimpsonRule8, new SimpsonRule8Strategy() },
+                { IntegrationMethod.SimpsonComposite, new SimpsonCompositeStrategy() },
+                { IntegrationMethod.Romberg, new RombergStrategy() },
+            });
+
+    private static IIntegrationStrategy GetStrategy(IntegrationMethod method)
+    {
+        if (!_strategies.TryGetValue(method, out var strategy))
+            throw new ArgumentOutOfRangeException(nameof(method), $"Unknown integration method: {method}");
+        return strategy;
+    }
+
     /// <summary>
     /// Computes the numerical integral of a function
     /// </summary>
@@ -16,63 +41,71 @@ public static class Integration
     /// <param name="upperLimit">Integral upper limit</param>
     /// <param name="segments">Number of equal segments the integration interval is divided into</param>
     /// <param name="absoluteIntegral"><see langword="True"/> if the absolute integral value is computed. <see langword="False"/> if positive and negative areas are computed and compensated</param>
-    /// <param name="roundupSegments"><see langword="True"/> if the data array should be increased to fit the required algorith length. <see langword="False"/> (default value) otherwise</param>
+    /// <param name="roundupSegments"><see langword="True"/> if the data array should be increased to fit the required algorithm length. <see langword="False"/> (default value) otherwise</param>
     /// <returns>The estimated integral value</returns>
     public static double Integrate(Func<double, double> function, IntegrationMethod method = IntegrationMethod.TrapezoidRule, double lowerLimit = 0, double upperLimit = 1, int segments = 1, bool absoluteIntegral = false, bool roundupSegments = false)
     {
+        ArgumentNullException.ThrowIfNull(function);
+
         // This should only be true when we are dealing with real function (not an array transformed into a function)
         if (roundupSegments)
+        { 
             segments += PaddingQuantity(segments + 1, method);
-
-        // Determine whether "function" is a user-defined function or a data array
-        // by checking if we are coming from the overloaded "Integrate" function
-        bool isFunction = !function.Method.Name.Contains("<Integrate>");
-
-        double result = 0;
-        int i = 0;
-        double delta;
-        switch (method)
-        {
-            case IntegrationMethod.LeftPointRule:
-                result = Integration.LeftPointRule(function, lowerLimit, upperLimit, segments, absoluteIntegral);
-                break;
-            case IntegrationMethod.MidPointRule:
-                result = MidPointRule(function, lowerLimit, upperLimit, segments, absoluteIntegral);
-                break;
-            case IntegrationMethod.RightPointRule:
-                result = RightPointRule(function, lowerLimit, upperLimit, segments, absoluteIntegral);
-                break;
-            case IntegrationMethod.TrapezoidRule:
-                result = TrapezoidalUniformRule(function, lowerLimit, upperLimit, segments, absoluteIntegral);
-                break;
-            case IntegrationMethod.SimpsonRule3:
-                i = segments % 2;
-                delta = isFunction ? i / segments : i;
-                result = TrapezoidalUniformRule(function, upperLimit - delta, upperLimit, i, absoluteIntegral);
-                result += SimpsonRule3(function, lowerLimit, upperLimit - delta, segments - i, absoluteIntegral);
-                break;
-            case IntegrationMethod.SimpsonRule8:
-                i = segments % 3;
-                delta = isFunction ? (double)i / segments : i;
-                if (i == 1)
-                    result = TrapezoidalUniformRule(function, upperLimit - delta, upperLimit, i, absoluteIntegral);
-                else if (i == 2)
-                    result = SimpsonRule3(function, upperLimit - delta, upperLimit, i, absoluteIntegral);
-                result += SimpsonRule8(function, lowerLimit, upperLimit - delta, segments - i, absoluteIntegral);
-                break;
-            case IntegrationMethod.SimpsonComposite:
-                if (segments < 8)
-                    result = 0;
-                else
-                    result = SimpsonComposite(function, lowerLimit, upperLimit, segments, absoluteIntegral);
-                break;
-            case IntegrationMethod.Romberg:
-                if (System.Numerics.BitOperations.IsPow2(segments)) // Check if segments is a power of 2. The classic way to do it was: (x != 0) && ((x & (x - 1)) == 0)
-                    result = Romberg(function, lowerLimit, upperLimit, maxSteps: (int)Math.Log2(segments) + 1, absoluteIntegral: absoluteIntegral);
-                break;
         }
 
-        return result;
+        var strategy = GetStrategy(method);
+
+        return strategy.Compute(function, lowerLimit, upperLimit, segments);
+
+        //// Determine whether "function" is a user-defined function or a data array
+        //// by checking if we are coming from the overloaded "Integrate" function
+        //bool isFunction = !function.Method.Name.Contains("<Integrate>");
+
+        //double result = 0;
+        //int i = 0;
+        //double delta;
+        //switch (method)
+        //{
+        //    case IntegrationMethod.LeftPointRule:
+        //        result = Integration.LeftPointRule(function, lowerLimit, upperLimit, segments, absoluteIntegral);
+        //        break;
+        //    case IntegrationMethod.MidPointRule:
+        //        result = MidPointRule(function, lowerLimit, upperLimit, segments, absoluteIntegral);
+        //        break;
+        //    case IntegrationMethod.RightPointRule:
+        //        result = RightPointRule(function, lowerLimit, upperLimit, segments, absoluteIntegral);
+        //        break;
+        //    case IntegrationMethod.TrapezoidRule:
+        //        result = TrapezoidalUniformRule(function, lowerLimit, upperLimit, segments, absoluteIntegral);
+        //        break;
+        //    case IntegrationMethod.SimpsonRule3:
+        //        i = segments % 2;
+        //        delta = isFunction ? i / segments : i;
+        //        result = TrapezoidalUniformRule(function, upperLimit - delta, upperLimit, i, absoluteIntegral);
+        //        result += SimpsonRule3(function, lowerLimit, upperLimit - delta, segments - i, absoluteIntegral);
+        //        break;
+        //    case IntegrationMethod.SimpsonRule8:
+        //        i = segments % 3;
+        //        delta = isFunction ? (double)i / segments : i;
+        //        if (i == 1)
+        //            result = TrapezoidalUniformRule(function, upperLimit - delta, upperLimit, i, absoluteIntegral);
+        //        else if (i == 2)
+        //            result = SimpsonRule3(function, upperLimit - delta, upperLimit, i, absoluteIntegral);
+        //        result += SimpsonRule8(function, lowerLimit, upperLimit - delta, segments - i, absoluteIntegral);
+        //        break;
+        //    case IntegrationMethod.SimpsonComposite:
+        //        if (segments < 8)
+        //            result = 0;
+        //        else
+        //            result = SimpsonComposite(function, lowerLimit, upperLimit, segments, absoluteIntegral);
+        //        break;
+        //    case IntegrationMethod.Romberg:
+        //        if (System.Numerics.BitOperations.IsPow2(segments)) // Check if segments is a power of 2. The classic way to do it was: (x != 0) && ((x & (x - 1)) == 0)
+        //            result = Romberg(function, lowerLimit, upperLimit, maxSteps: (int)Math.Log2(segments) + 1, absoluteIntegral: absoluteIntegral);
+        //        break;
+        //}
+
+        //return result;
     }
 
     /// <summary>
