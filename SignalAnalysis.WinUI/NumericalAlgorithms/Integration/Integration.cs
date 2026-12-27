@@ -18,7 +18,7 @@ internal static class Integration
                 { IntegrationMethod.LeftPointRule, new LeftPointRuleStrategy() },
                 { IntegrationMethod.MidPointRule, new MidPointRuleStrategy() },
                 { IntegrationMethod.RightPointRule, new RightPointRuleStrategy() },
-                { IntegrationMethod.TrapezoidRule, new TrapezoidRuleStrategy() },
+                { IntegrationMethod.TrapezoidalUniformRule, new TrapezoidalUniformStrategy() },
                 { IntegrationMethod.SimpsonRule3, new SimpsonRule3Strategy() },
                 { IntegrationMethod.SimpsonRule8, new SimpsonRule8Strategy() },
                 { IntegrationMethod.SimpsonComposite, new SimpsonCompositeStrategy() },
@@ -307,91 +307,91 @@ internal static class Integration
     //    return step * result;
     //}
 
-    /// <summary>
-    /// Computes the numerical integral using the trapezoidal rule. Data is assumed to be uniformly spaced.
-    /// </summary>
-    /// <param name="function">Function to be integrated</param>
-    /// <param name="lowerLimit">Integral lower limit</param>
-    /// <param name="upperLimit">Integral upper limit</param>
-    /// <param name="segments">Number of equal segments the integration interval is divided into</param>
-    /// <param name="absoluteIntegral"><see langword="True"/> if the absolute integral value is computed. False if positive and negative areas are computed and compensated</param>
-    /// <returns>The estimated integral value</returns>
-    private static double TrapezoidalUniformRule(Func<double, double> function, double lowerLimit, double upperLimit, double segments = 1, bool absoluteIntegral = false)
-    {
-        if (segments == 0 || lowerLimit >= upperLimit) return 0;
+    ///// <summary>
+    ///// Computes the numerical integral using the trapezoidal rule. Data is assumed to be uniformly spaced.
+    ///// </summary>
+    ///// <param name="function">Function to be integrated</param>
+    ///// <param name="lowerLimit">Integral lower limit</param>
+    ///// <param name="upperLimit">Integral upper limit</param>
+    ///// <param name="segments">Number of equal segments the integration interval is divided into</param>
+    ///// <param name="absoluteIntegral"><see langword="True"/> if the absolute integral value is computed. False if positive and negative areas are computed and compensated</param>
+    ///// <returns>The estimated integral value</returns>
+    //private static double TrapezoidalUniformRule(Func<double, double> function, double lowerLimit, double upperLimit, double segments = 1, bool absoluteIntegral = false)
+    //{
+    //    if (segments == 0 || lowerLimit >= upperLimit) return 0;
 
-        double result = (functionAbs(lowerLimit) + functionAbs(upperLimit)) / 2;
+    //    double result = (functionAbs(lowerLimit) + functionAbs(upperLimit)) / 2;
 
-        double step = (upperLimit - lowerLimit) / segments;
-        double x = lowerLimit;
-        for (int j = 1; j < segments; j++)
-        {
-            x += step;
-            result += functionAbs(x);
-        }
-        return step * result;
+    //    double step = (upperLimit - lowerLimit) / segments;
+    //    double x = lowerLimit;
+    //    for (int j = 1; j < segments; j++)
+    //    {
+    //        x += step;
+    //        result += functionAbs(x);
+    //    }
+    //    return step * result;
 
-        double functionAbs(double x) => absoluteIntegral ? Math.Abs(function(x)) : function(x);
-    }
+    //    double functionAbs(double x) => absoluteIntegral ? Math.Abs(function(x)) : function(x);
+    //}
 
-    /// <summary>
-    /// Computes the numerical integral using Simpson's 1/3 rule. Data is assumed to be uniformly spaced.
-    /// </summary>
-    /// <param name="function">Function to be integrated</param>
-    /// <param name="lowerLimit">Integral lower limit</param>
-    /// <param name="upperLimit">Integral upper limit</param>
-    /// <param name="segments">Number of equal segments the integration interval is divided into</param>
-    /// <param name="absoluteIntegral"><see langword="True"/> if the absolute integral value is computed. False if positive and negative areas are computed and compensated</param>
-    /// <returns>The estimated integral value</returns>
-    private static double SimpsonRule3(Func<double, double> function, double lowerLimit, double upperLimit, int segments = 1, bool absoluteIntegral = false)
-    {
-        if (segments == 0 || lowerLimit >= upperLimit) return 0;
+    ///// <summary>
+    ///// Computes the numerical integral using Simpson's 1/3 rule. Data is assumed to be uniformly spaced.
+    ///// </summary>
+    ///// <param name="function">Function to be integrated</param>
+    ///// <param name="lowerLimit">Integral lower limit</param>
+    ///// <param name="upperLimit">Integral upper limit</param>
+    ///// <param name="segments">Number of equal segments the integration interval is divided into</param>
+    ///// <param name="absoluteIntegral"><see langword="True"/> if the absolute integral value is computed. False if positive and negative areas are computed and compensated</param>
+    ///// <returns>The estimated integral value</returns>
+    //private static double SimpsonRule3(Func<double, double> function, double lowerLimit, double upperLimit, int segments = 1, bool absoluteIntegral = false)
+    //{
+    //    if (segments == 0 || lowerLimit >= upperLimit) return 0;
 
-        double result = functionAbs(lowerLimit) + functionAbs(upperLimit);
+    //    double result = functionAbs(lowerLimit) + functionAbs(upperLimit);
         
-        double step = (upperLimit - lowerLimit) / segments;
-        double x = lowerLimit;
-        for (int j = 1; j < segments; j++)
-        {
-            x += step;
-            result += (2 << (j % 2)) * functionAbs(x);
-        }
+    //    double step = (upperLimit - lowerLimit) / segments;
+    //    double x = lowerLimit;
+    //    for (int j = 1; j < segments; j++)
+    //    {
+    //        x += step;
+    //        result += (2 << (j % 2)) * functionAbs(x);
+    //    }
 
-        return result * step / 3;
+    //    return result * step / 3;
 
-        double functionAbs(double x) => absoluteIntegral ? Math.Abs(function(x)) : function(x);
-    }
+    //    double functionAbs(double x) => absoluteIntegral ? Math.Abs(function(x)) : function(x);
+    //}
 
-    /// <summary>
-    /// Computes the numerical integral using Simpson's 3/8 rule. Data is assumed to be uniformly spaced.
-    /// </summary>
-    /// <param name="function">Function to be integrated</param>
-    /// <param name="lowerLimit">Integral lower limit</param>
-    /// <param name="upperLimit">Integral upper limit</param>
-    /// <param name="segments">Number of equal segments the integration interval is divided into</param>
-    /// <param name="absoluteIntegral"><see langword="True"/> if the absolute integral value is computed. False if positive and negative areas are computed and compensated</param>
-    /// <returns>The estimated integral value</returns>
-    private static double SimpsonRule8(Func<double, double> function, double lowerLimit, double upperLimit, int segments = 1, bool absoluteIntegral = false)
-    {
-        if (segments == 0 || lowerLimit >= upperLimit) return 0;
+    ///// <summary>
+    ///// Computes the numerical integral using Simpson's 3/8 rule. Data is assumed to be uniformly spaced.
+    ///// </summary>
+    ///// <param name="function">Function to be integrated</param>
+    ///// <param name="lowerLimit">Integral lower limit</param>
+    ///// <param name="upperLimit">Integral upper limit</param>
+    ///// <param name="segments">Number of equal segments the integration interval is divided into</param>
+    ///// <param name="absoluteIntegral"><see langword="True"/> if the absolute integral value is computed. False if positive and negative areas are computed and compensated</param>
+    ///// <returns>The estimated integral value</returns>
+    //private static double SimpsonRule8(Func<double, double> function, double lowerLimit, double upperLimit, int segments = 1, bool absoluteIntegral = false)
+    //{
+    //    if (segments == 0 || lowerLimit >= upperLimit) return 0;
 
-        double result = functionAbs(lowerLimit) + functionAbs(upperLimit);
+    //    double result = functionAbs(lowerLimit) + functionAbs(upperLimit);
 
-        double step = (upperLimit - lowerLimit) / segments;
-        double x = lowerLimit;
-        for (int j = 1; j < segments; j++)
-        {
-            x += step;
-            if (j % 3 == 0)
-                result += 2 * functionAbs(x);
-            else
-                result += 3 * functionAbs(x);
-        }
+    //    double step = (upperLimit - lowerLimit) / segments;
+    //    double x = lowerLimit;
+    //    for (int j = 1; j < segments; j++)
+    //    {
+    //        x += step;
+    //        if (j % 3 == 0)
+    //            result += 2 * functionAbs(x);
+    //        else
+    //            result += 3 * functionAbs(x);
+    //    }
 
-        return result * step * 3 / 8;
+    //    return result * step * 3 / 8;
 
-        double functionAbs(double x) => absoluteIntegral ? Math.Abs(function(x)) : function(x);
-    }
+    //    double functionAbs(double x) => absoluteIntegral ? Math.Abs(function(x)) : function(x);
+    //}
 
     /// <summary>
     /// Computes the numerical integral using Simpson's composite rule. Data is assumed to be uniformly spaced.

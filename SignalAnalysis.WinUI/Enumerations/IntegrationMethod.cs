@@ -9,7 +9,7 @@ public enum IntegrationMethod
     LeftPointRule,
     MidPointRule,
     RightPointRule,
-    TrapezoidRule,
+    TrapezoidalUniformRule,
     SimpsonRule3,
     SimpsonRule8,
     SimpsonComposite,

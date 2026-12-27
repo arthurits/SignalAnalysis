@@ -2,7 +2,7 @@
 
 namespace SignalAnalysis.NumericalAlgorithms;
 
-public sealed class TrapezoidalUniformRule : IIntegrationStrategy
+public sealed class TrapezoidalUniformStrategy : IIntegrationStrategy
 {
     /// <summary>
     /// Computes the numerical integral using the trapezoidal rule. Data is assumed to be uniformly spaced.
