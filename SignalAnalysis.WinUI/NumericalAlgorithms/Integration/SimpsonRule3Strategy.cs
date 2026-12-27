@@ -17,23 +17,40 @@ public sealed class SimpsonRule3Strategy : IIntegrationStrategy
     {
         ArgumentNullException.ThrowIfNull(function);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(segments);
-
-        if (segments % 2 != 0)
-            throw new ArgumentException("Simpson's 1/3 rule requires an even number of segments.", nameof(segments));
         
-        if (segments == 0 || lowerLimit >= upperLimit) return 0;
+        if (lowerLimit >= upperLimit) return 0;
 
-        double result = functionAbs(lowerLimit) + functionAbs(upperLimit);
         double step = (upperLimit - lowerLimit) / segments;
+        double result = 0.0;
 
-        for (int i = 1; i < segments; i++)
+        // Handle the case where the number of segments is odd by using Simpson's rule for the first (segments - 1) segments and the trapezoidal rule for the last segment
+        int remainder = segments % 2;
+        int simpsonSegments = segments - remainder;
+
+        // Simpson's 1/3 rule for the first (segments - remainder) segments
+        if (simpsonSegments >= 2)
         {
-            double x = lowerLimit + i * step;
-            int coefficient = (i % 2 == 0) ? 2 : 4;     // Equivalent to (2 << (i % 2)) but more readable
-            result += coefficient * functionAbs(x);
+            double simpsonUpper = upperLimit - (remainder * step);
+            double simpsonSum = functionAbs(lowerLimit) + functionAbs(simpsonUpper);
+
+            for (int i = 1; i < simpsonSegments; i++)
+            {
+                double x = lowerLimit + i * step;
+                int coefficient = (i % 2 == 0) ? 2 : 4;     // Equivalent to (2 << (i % 2)) but more readable
+                simpsonSum += coefficient * functionAbs(x);
+            }
+
+            result += simpsonSum * step / 3.0;
         }
 
-        return result * step / 3;
+        // Trapezoidal uniform rule for the last segment if the number of segments is odd
+        if (remainder == 1)
+        {
+            double trapLower = upperLimit - step;
+            result += step * (functionAbs(trapLower) + functionAbs(upperLimit)) / 2.0;
+        }
+
+        return result;
 
         double functionAbs(double x) => absoluteIntegral ? Math.Abs(function(x)) : function(x);
     }
@@ -48,29 +65,46 @@ public sealed class SimpsonRule3Strategy : IIntegrationStrategy
     /// <exception cref="ArgumentException">The number of segments is odd or fewer than two.</exception>
     public double ComputeFromSamples(ReadOnlySpan<double> samples, double samplingFrequency, bool absoluteIntegral)
     {
-        int n = samples.Length;
-        int segments = n - 1;
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samplingFrequency);
 
-        if (segments < 2 || segments % 2 != 0)
-        {
-            throw new ArgumentException("Simpson's 1/3 rule requires an even number of segments.");
-        }
+        int n = samples.Length;
 
         if (n < 2)
         {
             return 0.0;
         }
 
-        double result = functionAbs(samples[0]) + functionAbs(samples[^1]);
+        double step = 1.0 / samplingFrequency;
+        double result = 0.0;
 
-        for (int i = 1; i < n - 1; i++)
+        // Simpson's 1/3 Rule requires an even number of segments (odd number of samples).
+        // If the number of samples is odd, we will apply Simpson's rule to the first (n - 1) samples and use the trapezoidal rule for the last segment.
+        int segments = n - 1;
+        int remainder = segments % 2;
+        int simpsonSegments = segments - remainder;
+
+        // Simpson's 1/3 rule for the first (segments - remainder) segments
+        if (simpsonSegments >= 2)
         {
-            int coefficient = (i % 2 == 0) ? 2 : 4;
-            result += coefficient * functionAbs(samples[i]);
+            double simpsonSum = functionAbs(samples[0]) + functionAbs(samples[simpsonSegments]);
+
+            for (int i = 1; i < simpsonSegments; i++)
+            {
+                int coefficient = (i % 2 == 0) ? 2 : 4;
+                simpsonSum += coefficient * functionAbs(samples[i]);
+            }
+
+            result += simpsonSum * step / 3.0;
         }
 
-        double step = 1.0 / samplingFrequency;
-        return result * step / 3.0;
+        // Trapezoidal uniform rule for the last segment if the number of segments is odd
+        if (remainder == 1)
+        {
+            result += step * (functionAbs(samples[^2]) + functionAbs(samples[^1])) / 2.0;
+        }
+
+
+        return result;
 
         double functionAbs(double val) => absoluteIntegral ? Math.Abs(val) : val;
     }
