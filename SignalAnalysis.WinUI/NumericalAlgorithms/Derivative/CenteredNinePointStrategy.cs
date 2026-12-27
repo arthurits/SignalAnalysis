@@ -61,15 +61,10 @@ public sealed class CenteredNinePointStrategy : IDerivativeStrategy
         // If there are less than 9 points, we cannot apply the formula, so we return NaN for all points
         if (n < 9)
         {
-            for (int i = 0; i < n; i++) result[i] = double.NaN;
             return result;
         }
 
         double h = 1.0 / samplingFrequency;
-
-        // Limit extreme points to NaN, as the formula cannot be applied there
-        for (int i = 0; i < 4; i++) result[i] = double.NaN;
-        for (int i = n - 4; i < n; i++) result[i] = double.NaN;
 
         for (int i = 4; i < n - 4; i++)
         {
