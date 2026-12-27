@@ -44,7 +44,7 @@ internal static class Integration
     /// <param name="absoluteIntegral"><see langword="True"/> if the absolute integral value is computed. <see langword="False"/> if positive and negative areas are computed and compensated</param>
     /// <param name="roundupSegments"><see langword="True"/> if the data array should be increased to fit the required algorithm length. <see langword="False"/> (default value) otherwise</param>
     /// <returns>The estimated integral value</returns>
-    public static double Integrate(
+    internal static double Integrate(
         Func<double, double> function,
         IntegrationMethod method = IntegrationMethod.TrapezoidalUniformRule,
         double lowerLimit = 0,
@@ -73,13 +73,14 @@ internal static class Integration
     }
 
     // 2) Derivate con step en lugar de segments
-    public static double Integrate(
+    internal static double Integrate(
         Func<double, double> function,
         IntegrationMethod method,
         double lowerLimit,
         double upperLimit,
         double step,
-        bool absoluteIntegral = false)
+        bool absoluteIntegral = false,
+        bool roundupSegments = false)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(step);
         int segments = (int)Math.Round((upperLimit - lowerLimit) / step, MidpointRounding.ToZero);
@@ -93,26 +94,28 @@ internal static class Integration
             lowerLimit,
             adjustedUpper,
             segments,
-            absoluteIntegral);
+            absoluteIntegral,
+            roundupSegments);
     }
 
     // 3) Derivate con número de puntos (points)
-    public static double Integrate(
+    internal static double Integrate(
         Func<double, double> function,
         IntegrationMethod method,
         double lowerLimit,
         double upperLimit,
         short points,
-        bool absoluteIntegral = false)
+        bool absoluteIntegral = false,
+        bool roundupSegments = false)
     {
         if (points < 2)
             throw new ArgumentOutOfRangeException(nameof(points));
 
-        return Integrate(function, method, lowerLimit, upperLimit, points + 1, absoluteIntegral);
+        return Integrate(function, method, lowerLimit, upperLimit, points + 1, absoluteIntegral, roundupSegments);
     }
 
     // 4) Integrate a partir de array de muestras
-    public static double Integrate(
+    internal static double Integrate(
         double[] array,
         IntegrationMethod method = IntegrationMethod.TrapezoidalUniformRule,
         int lowerIndex = 0,
@@ -123,7 +126,7 @@ internal static class Integration
     {
         ArgumentNullException.ThrowIfNull(array);
         
-        if (lowerIndex < 0 || upperIndex <= lowerIndex)
+        if (lowerIndex < 0 || upperIndex < lowerIndex)
             throw new ArgumentOutOfRangeException(nameof(lowerIndex));
         
         if (upperIndex >= array.Length)
@@ -148,7 +151,7 @@ internal static class Integration
 
 
     // 5) Sobrecarga base sobre ReadOnlySpan<double> (gestiona el padding sin alojar memoria innecesaria)
-    public static double Integrate(
+    internal static double Integrate(
         ReadOnlySpan<double> samples,
         IntegrationMethod method = IntegrationMethod.TrapezoidalUniformRule,
         double samplingFrequency = 1,
@@ -200,7 +203,7 @@ internal static class Integration
     /// <param name="segments">Current number of integration segments</param>
     /// <param name="method">Integration method from <see cref="IntegrationMethod"> enumeration</param>
     /// <returns>The number of additional segments that should be added.</returns>
-    public static int PaddingQuantityForFunction (int segments, IntegrationMethod method = IntegrationMethod.TrapezoidalUniformRule)
+    internal static int PaddingQuantityForFunction (int segments, IntegrationMethod method = IntegrationMethod.TrapezoidalUniformRule)
     {
         if (segments < 1)
             return 0;
@@ -226,7 +229,7 @@ internal static class Integration
     /// <param name="points">The number of samples.</param>
     /// <param name="method">The <see cref="IntegrationMethod"> used to determine the required sample count.</param>
     /// <returns>The number of segments to add, or zero when fewer than two samples are provided.</returns>
-    private static int PaddingQuantityForSamples(int points, IntegrationMethod method = IntegrationMethod.TrapezoidalUniformRule)
+    internal static int PaddingQuantityForSamples(int points, IntegrationMethod method = IntegrationMethod.TrapezoidalUniformRule)
     {
         if (points < 2)
             return 0;

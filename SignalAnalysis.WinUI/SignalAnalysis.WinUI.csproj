@@ -31,6 +31,10 @@
     <GenerateAppInstallerFile>true</GenerateAppInstallerFile>
   </PropertyGroup>
 
+	<ItemGroup>
+		<InternalsVisibleTo Include="SignalAnalysis.WinUI.Tests" />
+	</ItemGroup>
+	
   <ItemGroup>
     <None Remove="Controls\BoxPlotView.xaml" />
     <None Remove="Controls\ScatterPlotView.xaml" />

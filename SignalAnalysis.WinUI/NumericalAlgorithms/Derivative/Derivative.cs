@@ -1,6 +1,7 @@
 ﻿using SignalAnalysis.Contracts.Numerical;
 using SignalAnalysis.Enumerations;
-using System.Collections.ObjectModel;
+using System.Collections.Frozen;
+
 
 namespace SignalAnalysis.NumericalAlgorithms;
 
@@ -10,8 +11,7 @@ namespace SignalAnalysis.NumericalAlgorithms;
 /// </summary>
 internal static class Derivative
 {
-    private static readonly IReadOnlyDictionary<DerivativeMethod, IDerivativeStrategy> _strategies =
-        new ReadOnlyDictionary<DerivativeMethod, IDerivativeStrategy>(
+    private static readonly FrozenDictionary<DerivativeMethod, IDerivativeStrategy> _strategies =
             new Dictionary<DerivativeMethod, IDerivativeStrategy>
             {
                     { DerivativeMethod.BackwardOnePoint, new BackwardOnePointStrategy() },
@@ -27,7 +27,7 @@ internal static class Derivative
                     { DerivativeMethod.SGCubicFivePoint, new SGCubicFivePointStrategy() },
                     { DerivativeMethod.SGCubicSevenPoint, new SGCubicSevenPointStrategy() },
                     { DerivativeMethod.SGCubicNinePoint, new SGCubicNinePointStrategy() },
-            });
+            }.ToFrozenDictionary();
 
     private static IDerivativeStrategy GetStrategy(DerivativeMethod method)
     {
@@ -58,7 +58,7 @@ internal static class Derivative
     public static double[] Derivate(Func<double, double> function, DerivativeMethod method, double lowerLimit, double upperLimit, short points)
     {
         if (points < 2) throw new ArgumentOutOfRangeException(nameof(points));
-        return Derivate(function, method, lowerLimit, upperLimit, points + 1);
+        return Derivate(function, method, lowerLimit, upperLimit, points - 1);
     }
 
     // 4) Derivate a partir de array de muestras
@@ -66,11 +66,15 @@ internal static class Derivative
         int lowerIndex = 0, int upperIndex = 1, double samplingFrequency = 1)
     {
         ArgumentNullException.ThrowIfNull(array);
-        if (lowerIndex < 0 || upperIndex <= lowerIndex) throw new ArgumentOutOfRangeException(nameof(lowerIndex));
-        if (upperIndex > array.Length) upperIndex = array.Length;
+        if (lowerIndex < 0 || upperIndex < lowerIndex)
+            throw new ArgumentOutOfRangeException(nameof(lowerIndex));
+        if (upperIndex >= array.Length)
+            upperIndex = array.Length - 1;
 
-        int length = upperIndex - lowerIndex;
-        if (length <= 0) return [];
+        int length = upperIndex - lowerIndex + 1;
+        
+        if (length <= 0)
+            return [];
 
         var span = new ReadOnlySpan<double>(array, lowerIndex, length);
         var strategy = GetStrategy(method);
@@ -79,8 +83,10 @@ internal static class Derivative
         // Si la API original devolvía un vector con la misma longitud que el array original,
         // podemos expandir el resultado para cubrir índices fuera del intervalo con NaN.
         var full = new double[array.Length];
-        //for (int i = 0; i < array.Length; i++) full[i] = double.NaN;
-        for (int i = 0; i < result.Length; i++) full[lowerIndex + i] = result[i];
+        Array.Fill(full, double.NaN);
+        
+        for (int i = 0; i < result.Length; i++)
+            full[lowerIndex + i] = result[i];
 
         return full;
     }
