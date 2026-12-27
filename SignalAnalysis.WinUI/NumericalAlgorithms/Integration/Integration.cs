@@ -55,7 +55,7 @@ internal static class Integration
 
         var strategy = GetStrategy(method);
 
-        return strategy.Compute(function, lowerLimit, upperLimit, segments);
+        return strategy.Compute(function, lowerLimit, upperLimit, segments, absoluteIntegral);
 
         //// Determine whether "function" is a user-defined function or a data array
         //// by checking if we are coming from the overloaded "Integrate" function
@@ -229,31 +229,31 @@ internal static class Integration
         };
     }
 
-    /// <summary>
-    /// Computes the numerical integral using the left-point rule. Data is assumed to be uniformly spaced.
-    /// </summary>
-    /// <param name="function">Function to be integrated</param>
-    /// <param name="lowerLimit">Integral lower limit</param>
-    /// <param name="upperLimit">Integral upper limit</param>
-    /// <param name="segments">Number of equal segments the integration interval is divided into</param>
-    /// <param name="absoluteIntegral"><see langword="True"/> if the absolute integral value is computed. False if positive and negative areas are computed and compensated</param>
-    /// <returns>The estimated integral value</returns>
-    private static double LeftPointRule(Func<double, double> function, double lowerLimit, double upperLimit, double segments = 1, bool absoluteIntegral = false)
-    {
-        if (segments == 0 || lowerLimit >= upperLimit) return 0;
+    ///// <summary>
+    ///// Computes the numerical integral using the left-point rule. Data is assumed to be uniformly spaced.
+    ///// </summary>
+    ///// <param name="function">Function to be integrated</param>
+    ///// <param name="lowerLimit">Integral lower limit</param>
+    ///// <param name="upperLimit">Integral upper limit</param>
+    ///// <param name="segments">Number of equal segments the integration interval is divided into</param>
+    ///// <param name="absoluteIntegral"><see langword="True"/> if the absolute integral value is computed. False if positive and negative areas are computed and compensated</param>
+    ///// <returns>The estimated integral value</returns>
+    //private static double LeftPointRule(Func<double, double> function, double lowerLimit, double upperLimit, double segments = 1, bool absoluteIntegral = false)
+    //{
+    //    if (segments == 0 || lowerLimit >= upperLimit) return 0;
 
-        double result = 0;
-        double step = (upperLimit - lowerLimit) / segments;
-        double x = lowerLimit;
+    //    double result = 0;
+    //    double step = (upperLimit - lowerLimit) / segments;
+    //    double x = lowerLimit;
 
-        for (int j = 0; j < segments; j++)
-        {
-            result += absoluteIntegral ? Math.Abs(function(x)) : function(x);
-            x += step;
-        }
+    //    for (int j = 0; j < segments; j++)
+    //    {
+    //        result += absoluteIntegral ? Math.Abs(function(x)) : function(x);
+    //        x += step;
+    //    }
 
-        return step * result;
-    }
+    //    return step * result;
+    //}
 
     /// <summary>
     /// Computes the numerical integral using the trapezoidal rule. Data is assumed to be uniformly spaced.
