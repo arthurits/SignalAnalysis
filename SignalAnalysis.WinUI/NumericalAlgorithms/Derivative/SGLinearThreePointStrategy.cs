@@ -25,28 +25,20 @@ public sealed class SGLinearThreePointStrategy : IDerivativeStrategy
     {
         ArgumentNullException.ThrowIfNull(function);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(segments);
-        if (lowerLimit >= upperLimit) throw new ArgumentException("lowerLimit must be < upperLimit");
+        if (lowerLimit >= upperLimit) throw new ArgumentException("lowerLimit must be < upperLimit", nameof(lowerLimit));
 
         int n = segments + 1;
         var result = new double[n];
+        // This ensures that the first two and last two points are NaN, as they cannot be computed with the five-point formula.
+        Array.Fill(result, double.NaN);
+
         double step = (upperLimit - lowerLimit) / segments;
 
-        // If we have less than 3 points, we cannot apply the formula, so we return NaN for all points
-        if (n < 3)
-        {
-            for (int i = 0; i < n; i++) result[i] = double.NaN;
-            return result;
-        }
-
-        // First and last points cannot be computed using the formula, so we set them to NaN
-        result[0] = double.NaN;
-        result[n - 1] = double.NaN;
-
-        double x = lowerLimit + step;
         for (int j = 1; j < n - 1; j++)
         {
+            double x = lowerLimit + j * step;
+
             result[j] = (function(x + step) - function(x - step)) / (2.0 * step);
-            x += step;
         }
 
         return result;
@@ -54,22 +46,20 @@ public sealed class SGLinearThreePointStrategy : IDerivativeStrategy
 
     public double[] ComputeFromSamples(ReadOnlySpan<double> samples, double samplingFrequency)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samplingFrequency);
         if (samples.Length == 0) return [];
+        
         int n = samples.Length;
         var result = new double[n];
+        Array.Fill(result, double.NaN);
 
         // If we have less than 3 points, we cannot apply the formula, so we return NaN for all points
         if (n < 3)
-        {
-            for (int i = 0; i < n; i++) result[i] = double.NaN;
+        {    
             return result;
         }
 
         double step = 1.0 / samplingFrequency;
-
-        // First and last points cannot be computed using the formula, so we set them to NaN
-        result[0] = double.NaN;
-        result[n - 1] = double.NaN;
 
         for (int i = 1; i < n - 1; i++)
             result[i] = (samples[i + 1] - samples[i - 1]) / (2.0 * step);
