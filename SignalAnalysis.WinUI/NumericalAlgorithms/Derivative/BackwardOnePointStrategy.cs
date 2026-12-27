@@ -27,16 +27,15 @@ public sealed class BackwardOnePointStrategy : IDerivativeStrategy
 
         int n = segments + 1;
         var result = new double[n];
+        // This ensures that the first two and last two points are NaN, as they cannot be computed with the five-point formula.
+        Array.Fill(result, double.NaN);
+
         double step = (upperLimit - lowerLimit) / segments;
 
-        // Primer punto no definido con esta fórmula
-        result[0] = double.NaN;
-
-        double x = lowerLimit + step;
         for (int j = 1; j < n; j++)
         {
+            double x = lowerLimit + j * step;
             result[j] = (function(x) - function(x - step)) / step;
-            x += step;
         }
 
         return result;
@@ -45,11 +44,13 @@ public sealed class BackwardOnePointStrategy : IDerivativeStrategy
     public double[] ComputeFromSamples(ReadOnlySpan<double> samples, double samplingFrequency)
     {
         if (samples.Length == 0) return [];
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samplingFrequency);
+
         int n = samples.Length;
         var result = new double[n];
+        Array.Fill(result, double.NaN);
+        
         double step = 1.0 / samplingFrequency;
-
-        result[0] = double.NaN;
         
         for (int i = 1; i < n; i++)
             result[i] = (samples[i] - samples[i - 1]) / step;
