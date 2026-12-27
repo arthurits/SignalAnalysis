@@ -1,16 +1,6 @@
-﻿namespace SignalAnalysis;
+﻿using SignalAnalysis.Enumerations;
 
-public enum IntegrationMethod
-{
-    LeftPointRule,
-    MidPointRule,
-    RightPointRule,
-    TrapezoidRule,
-    SimpsonRule3,
-    SimpsonRule8,
-    SimpsonComposite,
-    Romberg
-}
+namespace SignalAnalysis;
 
 /// <summary>
 /// Numerical integration algorithms. Data is expected to be uniformly spaced.
