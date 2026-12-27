@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "SignalAnalysis.WinUI.Tests (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "SignalAnalysis.WinUI.Tests (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
