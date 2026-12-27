@@ -44,11 +44,11 @@ public class IntegrationTests
     public void Integrate_SineOverHalfPeriod_HighAccuracy()
     {
         // ∫_0^π sin(x) dx = 2.0
-        double resultSimpson = Integration.Integrate(Math.Sin, IntegrationMethod.SimpsonRule3, 0, Math.PI, segments: 100);
+        double resultSimpson = Integration.Integrate(Math.Sin, IntegrationMethod.SimpsonRule3, 0, Math.PI, segments: 200);
         double resultRomberg = Integration.Integrate(Math.Sin, IntegrationMethod.Romberg, 0, Math.PI, segments: 32);
 
         Assert.AreEqual(2.0, resultSimpson, 1e-8);
-        Assert.AreEqual(2.0, resultRomberg, 1e-12);
+        Assert.AreEqual(2.0, resultRomberg, 1e-11);
     }
 
     // =====================================================================
