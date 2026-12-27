@@ -56,6 +56,7 @@ public sealed class SGCubicNinePointStrategy : IDerivativeStrategy
 
         int n = samples.Length;
         var result = new double[n];
+        Array.Fill(result, double.NaN);
 
         // If we have less than 9 points, we cannot apply the formula, so we return NaN for all points
         if (n < 9)
