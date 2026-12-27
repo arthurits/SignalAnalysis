@@ -23,36 +23,29 @@ public sealed class SGLinearNinePointStrategy : IDerivativeStrategy
     {
         ArgumentNullException.ThrowIfNull(function);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(segments);
-        if (lowerLimit >= upperLimit) throw new ArgumentException("lowerLimit must be < upperLimit");
+        if (lowerLimit >= upperLimit) throw new ArgumentException("lowerLimit must be < upperLimit", nameof(lowerLimit));
 
         int n = segments + 1;
         var result = new double[n];
+        // This ensures that the first two and last two points are NaN, as they cannot be computed with the five-point formula.
+        Array.Fill(result, double.NaN);
+
         double step = (upperLimit - lowerLimit) / segments;
         double step2 = 2 * step;
         double step3 = 3 * step;
         double step4 = 4 * step;
 
-        // If we have less than 9 points, we cannot apply the formula, so we return NaN for all points
-        if (n < 9)
-        {
-            for (int i = 0; i < n; i++) result[i] = double.NaN;
-            return result;
-        }
-
-        // Limit extreme points to NaN, as the formula cannot be applied there
-        for (int i = 0; i < 4; i++) result[i] = double.NaN;
-        for (int i = n - 4; i < n; i++) result[i] = double.NaN;
-
-        double x = lowerLimit + step4;
+        
         for (int j = 4; j < n - 4; j++)
         {
+            double x = lowerLimit + j * step;
+
             // formula: (4*(f(x+4h)-f(x-4h)) + 3*(f(x+3h)-f(x-3h)) + 2*(f(x+2h)-f(x-2h)) + (f(x+h)-f(x-h))) / (60*h)
             result[j] = (4.0 * (function(x + step4) - function(x - step4))
                          + 3.0 * (function(x + step3) - function(x - step3))
                          + 2.0 * (function(x + step2) - function(x - step2))
                          + (function(x + step) - function(x - step)))
                         / (60.0 * step);
-            x += step;
         }
 
         return result;
@@ -60,22 +53,20 @@ public sealed class SGLinearNinePointStrategy : IDerivativeStrategy
 
     public double[] ComputeFromSamples(ReadOnlySpan<double> samples, double samplingFrequency)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samplingFrequency);
         if (samples.Length == 0) return [];
+        
         int n = samples.Length;
         var result = new double[n];
+        Array.Fill(result, double.NaN);
 
         // If we have less than 9 points, we cannot apply the formula, so we return NaN for all points
         if (n < 9)
         {
-            for (int i = 0; i < n; i++) result[i] = double.NaN;
             return result;
         }
 
         double step = 1.0 / samplingFrequency;
-
-        // Limit extreme points to NaN, as the formula cannot be applied there
-        for (int i = 0; i < 4; i++) result[i] = double.NaN;
-        for (int i = n - 4; i < n; i++) result[i] = double.NaN;
 
         for (int i = 4; i < n - 4; i++)
         {
