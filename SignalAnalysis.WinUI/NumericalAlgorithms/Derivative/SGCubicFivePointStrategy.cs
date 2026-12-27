@@ -25,29 +25,21 @@ public sealed class SGCubicFivePointStrategy : IDerivativeStrategy
     {
         ArgumentNullException.ThrowIfNull(function);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(segments);
-        if (lowerLimit >= upperLimit) throw new ArgumentException("lowerLimit must be < upperLimit");
+        if (lowerLimit >= upperLimit) throw new ArgumentException("lowerLimit must be < upperLimit", nameof(lowerLimit));
 
         int n = segments + 1;
         var result = new double[n];
+        // This ensures that the first two and last two points are NaN, as they cannot be computed with the five-point formula.
+        Array.Fill(result, double.NaN);
+
         double step = (upperLimit - lowerLimit) / segments;
         double step2 = 2 * step;
 
-        // If we have less than 5 points, we cannot apply the formula, so we return NaN for all points        
-        if (n < 5)
-        {
-            for (int i = 0; i < n; i++) result[i] = double.NaN;
-            return result;
-        }
-
-        // Limit extreme points to NaN, as the formula cannot be applied there
-        for (int i = 0; i < 2; i++) result[i] = double.NaN;
-        for (int i = n - 2; i < n; i++) result[i] = double.NaN;
-
-        double x = lowerLimit + step2;
         for (int j = 2; j < n - 2; j++)
         {
+            double x = lowerLimit + j * step;
+
             result[j] = (function(x - step2) - function(x + step2) + 8.0 * (function(x + step) - function(x - step))) / (12.0 * step);
-            x += step;
         }
 
         return result;
@@ -55,22 +47,21 @@ public sealed class SGCubicFivePointStrategy : IDerivativeStrategy
 
     public double[] ComputeFromSamples(ReadOnlySpan<double> samples, double samplingFrequency)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samplingFrequency);
+
         if (samples.Length == 0) return [];
+
         int n = samples.Length;
         var result = new double[n];
+        Array.Fill(result, double.NaN);
 
         // If we have less than 5 points, we cannot apply the formula, so we return NaN for all points
         if (n < 5)
         {
-            for (int i = 0; i < n; i++) result[i] = double.NaN;
             return result;
         }
 
         double step = 1.0 / samplingFrequency;
-
-        // Limit extreme points to NaN, as the formula cannot be applied there
-        for (int i = 0; i < 2; i++) result[i] = double.NaN;
-        for (int i = n - 2; i < n; i++) result[i] = double.NaN;
 
         for (int i = 2; i < n - 2; i++)
         {
