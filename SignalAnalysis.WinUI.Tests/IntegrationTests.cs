@@ -187,8 +187,13 @@ public class IntegrationTests
     [TestMethod]
     public void Integrate_InvalidInputs_ThrowsExpectedExceptions()
     {
-        Assert.ThrowsException(() => Integration.Integrate((Func<double, double>)null!, IntegrationMethod.TrapezoidalUniformRule));
-        Assert.ThrowsException(() => Integration.Integrate(Math.Sin, IntegrationMethod.TrapezoidalUniformRule, 0, 1, segments: 0));
-        Assert.ThrowsException(() => Integration.Integrate([1.0, 2.0, 3.0], IntegrationMethod.TrapezoidalUniformRule, 0, 2, samplingFrequency: 0));
+        Assert.ThrowsExactly<ArgumentNullException>(() =>
+            Integration.Integrate((Func<double, double>)null!, IntegrationMethod.TrapezoidalUniformRule));
+
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
+            Integration.Integrate(Math.Sin, IntegrationMethod.TrapezoidalUniformRule, 0, 1, segments: 0));
+
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
+            Integration.Integrate([1.0, 2.0, 3.0], IntegrationMethod.TrapezoidalUniformRule, 0, 2, samplingFrequency: 0));
     }
 }
