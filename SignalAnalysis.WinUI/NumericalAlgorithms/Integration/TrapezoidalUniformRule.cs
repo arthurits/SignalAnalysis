@@ -12,7 +12,7 @@ public sealed class TrapezoidalUniformRule : IIntegrationStrategy
     /// <param name="upperLimit">Integral upper limit</param>
     /// <param name="segments">Number of equal segments the integration interval is divided into</param>
     /// <param name="absoluteIntegral"><see langword="True"/> if the absolute integral value is computed. False if positive and negative areas are computed and compensated</param>
-    /// <returns>The estimated integral value  or zero when no segments are specified or the integration interval is invalid</returns>
+    /// <returns>The estimated integral value or zero when no segments are specified or the integration interval is invalid</returns>
     public double Compute(Func<double, double> function, double lowerLimit, double upperLimit, int segments, bool absoluteIntegral)
     {
         ArgumentNullException.ThrowIfNull(function);
@@ -43,7 +43,7 @@ public sealed class TrapezoidalUniformRule : IIntegrationStrategy
     /// <param name="samples">The sampled values used to calculate the integral.</param>
     /// <param name="samplingFrequency">The number of samples per unit of time.</param>
     /// <param name="absoluteIntegral">Whether to integrate the absolute value of each sample.</param>
-    /// <returns>The estimated integral or zero when no samples are provided.</returns>
+    /// <returns>The estimated integral or zero when fewer than two samples are provided.</returns>
     public double ComputeFromSamples(ReadOnlySpan<double> samples, double samplingFrequency, bool absoluteIntegral)
     {
         int n = samples.Length;
