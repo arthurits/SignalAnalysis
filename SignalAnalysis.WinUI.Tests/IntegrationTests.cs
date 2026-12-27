@@ -196,4 +196,73 @@ public class IntegrationTests
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             Integration.Integrate([1.0, 2.0, 3.0], IntegrationMethod.TrapezoidalUniformRule, 0, 2, samplingFrequency: 0));
     }
+
+    // =====================================================================
+    // 6. Additional overloads (step, points, span and index limits)
+    // =====================================================================
+
+    [TestMethod]
+    public void Integrate_WithStepOverload_MatchesSegmentsAndTruncatesRemainder()
+    {
+        // ∫_0^2 x^2 dx = 8/3 ≈ 2.6666666667
+        static double f(double x) => x * x;
+
+        // Paso exacto: [0, 2] con step = 0.25 -> 8 segmentos exactos
+        double exactStepResult = Integration.Integrate(f, IntegrationMethod.SimpsonRule3, lowerLimit: 0, upperLimit: 2, step: 0.25);
+        Assert.AreEqual(8.0 / 3.0, exactStepResult, Tol);
+
+        // Paso no divisor: [0, 2.1] con step = 0.25 -> trunca a 8 segmentos en [0, 2.0]
+        double truncatedStepResult = Integration.Integrate(f, IntegrationMethod.SimpsonRule3, lowerLimit: 0, upperLimit: 2.1, step: 0.25);
+        Assert.AreEqual(8.0 / 3.0, truncatedStepResult, Tol);
+
+        // Paso mayor que el intervalo: [0, 0.1] con step = 0.5 -> 0 segmentos -> devuelve 0.0
+        double hugeStepResult = Integration.Integrate(f, IntegrationMethod.TrapezoidalUniformRule, lowerLimit: 0, upperLimit: 0.1, step: 0.5);
+        Assert.AreEqual(0.0, hugeStepResult, Tol);
+    }
+
+    [TestMethod]
+    public void Integrate_WithPointsOverload_UsesPointsMinusOneSegments()
+    {
+        // ∫_0^3 x^3 dx = 81/4 = 20.25
+        static double f(double x) => x * x * x;
+
+        // 5 puntos = 4 segmentos (par -> Simpson 1/3 exacto)
+        double result5Points = Integration.Integrate(f, IntegrationMethod.SimpsonRule3, lowerLimit: 0, upperLimit: 3, points: (short)5);
+        Assert.AreEqual(20.25, result5Points, Tol);
+
+        // 6 puntos = 5 segmentos (impar): sin roundup usa fallback; con roundup sube a 6 segmentos (exacto)
+        double result6PointsRoundup = Integration.Integrate(f, IntegrationMethod.SimpsonRule3, lowerLimit: 0, upperLimit: 3, points: (short)6, roundupSegments: true);
+        Assert.AreEqual(20.25, result6PointsRoundup, Tol);
+
+        // Menos de 2 puntos lanza ArgumentOutOfRangeException
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
+            Integration.Integrate(f, IntegrationMethod.TrapezoidalUniformRule, 0, 3, points: (short)1));
+    }
+
+    [TestMethod]
+    public void Integrate_ReadOnlySpanOverload_AndArrayEdgeCases_BehaveCorrectly()
+    {
+        // Señal cuadrática y = x^2 en x = [0, 1, 2, 3, 4] (fs = 1 Hz, 4 segmentos) -> ∫_0^4 x^2 dx = 64/3
+        double[] samples = [0.0, 1.0, 4.0, 9.0, 16.0];
+        ReadOnlySpan<double> span = samples.AsSpan();
+
+        // 1. Sobrecarga directa con ReadOnlySpan<double>
+        double spanResult = Integration.Integrate(span, IntegrationMethod.SimpsonRule3, samplingFrequency: 1.0);
+        Assert.AreEqual(64.0 / 3.0, spanResult, Tol);
+
+        // 2. Array con upperIndex mayor que array.Length - 1 (se ajusta automáticamente al final del array)
+        double clampedUpperResult = Integration.Integrate(samples, IntegrationMethod.SimpsonRule3, lowerIndex: 0, upperIndex: 99, samplingFrequency: 1.0);
+        Assert.AreEqual(64.0 / 3.0, clampedUpperResult, Tol);
+
+        // 3. Array con lowerIndex == upperIndex (1 solo punto -> 0 segmentos -> devuelve 0.0)
+        double singlePointResult = Integration.Integrate(samples, IntegrationMethod.TrapezoidalUniformRule, lowerIndex: 2, upperIndex: 2, samplingFrequency: 1.0);
+        Assert.AreEqual(0.0, singlePointResult, Tol);
+
+        // 4. Array nulo o índices invertidos lanzan excepción
+        Assert.ThrowsExactly<ArgumentNullException>(() =>
+            Integration.Integrate((double[])null!, IntegrationMethod.TrapezoidalUniformRule));
+
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
+            Integration.Integrate(samples, IntegrationMethod.TrapezoidalUniformRule, lowerIndex: 3, upperIndex: 1));
+    }
 }
