@@ -1,11 +1,10 @@
 ﻿using SignalAnalysis.Contracts.Numerical;
 using SignalAnalysis.Enumerations;
-using SignalAnalysis.NumericalAlgorithms;
 using System.Buffers;
 using System.Collections.ObjectModel;
 using System.Numerics;
 
-namespace SignalAnalysis;
+namespace SignalAnalysis.NumericalAlgorithms;
 
 /// <summary>
 /// Numerical integration algorithms. Data is expected to be uniformly spaced.
@@ -236,9 +235,9 @@ internal static class Integration
         
         int targetSegments = method switch
         {
-            IntegrationMethod.SimpsonComposite => Math.Max(8, segments),
+            // IntegrationMethod.SimpsonComposite => Math.Max(8, segments),
             IntegrationMethod.Romberg => (int)BitOperations.RoundUpToPowerOf2((uint)segments),
-            _ => segments // SimpsonRule3 and SimpsonRule8 already handle padding internally, so we don't need to add extra segments here.
+            _ => segments // SimpsonRule3, SimpsonRule8, and SimpsonComposite already handle padding internally, so we don't need to add extra segments here.
         };
 
         return targetSegments - segments;
