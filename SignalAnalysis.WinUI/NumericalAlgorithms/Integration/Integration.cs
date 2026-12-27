@@ -79,7 +79,8 @@ internal static class Integration
         double lowerLimit,
         double upperLimit,
         double step,
-        bool absoluteIntegral = false)
+        bool absoluteIntegral = false,
+        bool roundupSegments = false)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(step);
         int segments = (int)Math.Round((upperLimit - lowerLimit) / step, MidpointRounding.ToZero);
@@ -93,7 +94,8 @@ internal static class Integration
             lowerLimit,
             adjustedUpper,
             segments,
-            absoluteIntegral);
+            absoluteIntegral,
+            roundupSegments);
     }
 
     // 3) Derivate con número de puntos (points)
@@ -103,12 +105,13 @@ internal static class Integration
         double lowerLimit,
         double upperLimit,
         short points,
-        bool absoluteIntegral = false)
+        bool absoluteIntegral = false,
+        bool roundupSegments = false)
     {
         if (points < 2)
             throw new ArgumentOutOfRangeException(nameof(points));
 
-        return Integrate(function, method, lowerLimit, upperLimit, points + 1, absoluteIntegral);
+        return Integrate(function, method, lowerLimit, upperLimit, points + 1, absoluteIntegral, roundupSegments);
     }
 
     // 4) Integrate a partir de array de muestras
