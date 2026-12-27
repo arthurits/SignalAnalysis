@@ -1,4 +1,5 @@
 ﻿using SignalAnalysis.Enumerations;
+using SignalAnalysis.NumericalAlgorithms;
 
 namespace SignalAnalysis.WinUI.Tests;
 
