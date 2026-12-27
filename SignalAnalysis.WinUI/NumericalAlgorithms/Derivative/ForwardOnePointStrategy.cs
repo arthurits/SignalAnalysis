@@ -23,21 +23,20 @@ public sealed class ForwardOnePointStrategy : IDerivativeStrategy
     {
         ArgumentNullException.ThrowIfNull(function);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(segments);
-        if (lowerLimit >= upperLimit) throw new ArgumentException("lowerLimit must be < upperLimit");
+        if (lowerLimit >= upperLimit) throw new ArgumentException("lowerLimit must be < upperLimit", nameof(lowerLimit));
 
         int n = segments + 1;
         var result = new double[n];
+        // This ensures that the first two and last two points are NaN, as they cannot be computed with the five-point formula.
+        Array.Fill(result, double.NaN);
+
         double step = (upperLimit - lowerLimit) / segments;
 
-        double x = lowerLimit;
         for (int j = 0; j < n - 1; j++)
         {
+            double x = lowerLimit + j * step;
             result[j] = (function(x + step) - function(x)) / step;
-            x += step;
         }
-
-        // The last point does not have a forward neighbor, so we set it to NaN
-        result[n - 1] = double.NaN;
 
         return result;
     }
@@ -45,17 +44,18 @@ public sealed class ForwardOnePointStrategy : IDerivativeStrategy
     public double[] ComputeFromSamples(ReadOnlySpan<double> samples, double samplingFrequency)
     {
         if (samples.Length == 0) return [];
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samplingFrequency);
+
         int n = samples.Length;
         var result = new double[n];
+        Array.Fill(result, double.NaN);
+
         double step = 1.0 / samplingFrequency;
 
         for (int i = 0; i < n - 1; i++)
         {
             result[i] = (samples[i + 1] - samples[i]) / step;
         }
-
-        // The last point does not have a forward neighbor, so we set it to NaN
-        result[n - 1] = double.NaN;
 
         return result;
     }
