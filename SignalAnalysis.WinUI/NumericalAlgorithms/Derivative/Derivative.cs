@@ -72,7 +72,9 @@ internal static class Derivative
             upperIndex = array.Length - 1;
 
         int length = upperIndex - lowerIndex + 1;
-        if (length <= 0) return [];
+        
+        if (length <= 0)
+            return [];
 
         var span = new ReadOnlySpan<double>(array, lowerIndex, length);
         var strategy = GetStrategy(method);
@@ -81,8 +83,10 @@ internal static class Derivative
         // Si la API original devolvía un vector con la misma longitud que el array original,
         // podemos expandir el resultado para cubrir índices fuera del intervalo con NaN.
         var full = new double[array.Length];
-        //for (int i = 0; i < array.Length; i++) full[i] = double.NaN;
-        for (int i = 0; i < result.Length; i++) full[lowerIndex + i] = result[i];
+        Array.Fill(full, double.NaN);
+        
+        for (int i = 0; i < result.Length; i++)
+            full[lowerIndex + i] = result[i];
 
         return full;
     }
