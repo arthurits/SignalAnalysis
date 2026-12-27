@@ -23,31 +23,23 @@ public sealed class SGLinearSevenPointStrategy : IDerivativeStrategy
     {
         ArgumentNullException.ThrowIfNull(function);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(segments);
-        if (lowerLimit >= upperLimit) throw new ArgumentException("lowerLimit must be < upperLimit");
+        if (lowerLimit >= upperLimit) throw new ArgumentException("lowerLimit must be < upperLimit", nameof(lowerLimit));
 
         int n = segments + 1;
         var result = new double[n];
+        // This ensures that the first two and last two points are NaN, as they cannot be computed with the five-point formula.
+        Array.Fill(result, double.NaN);
+
         double step = (upperLimit - lowerLimit) / segments;
         double step2 = 2 * step;
         double step3 = 3 * step;
 
-        // If we have less than 7 points, we cannot apply the formula, so we return NaN for all points
-        if (n < 7)
-        {
-            for (int i = 0; i < n; i++) result[i] = double.NaN;
-            return result;
-        }
-
-        // First and last three points cannot be computed using the formula, so we set them to NaN
-        for (int i = 0; i < 3; i++) result[i] = double.NaN;
-        for (int i = n - 3; i < n; i++) result[i] = double.NaN;
-
-        double x = lowerLimit + step3;
         for (int j = 3; j < n - 3; j++)
         {
+            double x = lowerLimit + j * step;
+
             // formula: (3*(f(x+3h)-f(x-3h)) + 2*(f(x+2h)-f(x-2h)) + f(x+h)-f(x-h)) / (28*h)
             result[j] = (3.0 * (function(x + step3) - function(x - step3)) + 2.0 * (function(x + step2) - function(x - step2)) + function(x + step) - function(x - step)) / (28.0 * step);
-            x += step;
         }
 
         return result;
@@ -55,22 +47,20 @@ public sealed class SGLinearSevenPointStrategy : IDerivativeStrategy
 
     public double[] ComputeFromSamples(ReadOnlySpan<double> samples, double samplingFrequency)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(samplingFrequency);
         if (samples.Length == 0) return [];
+        
         int n = samples.Length;
         var result = new double[n];
+        Array.Fill(result, double.NaN);
 
         // If we have less than 7 points, we cannot apply the formula, so we return NaN for all points
         if (n < 7)
         {
-            for (int i = 0; i < n; i++) result[i] = double.NaN;
             return result;
         }
 
         double step = 1.0 / samplingFrequency;
-
-        // First and last three points cannot be computed using the formula, so we set them to NaN
-        for (int i = 0; i < 3; i++) result[i] = double.NaN;
-        for (int i = n - 3; i < n; i++) result[i] = double.NaN;
 
         for (int i = 3; i < n - 3; i++)
         {
