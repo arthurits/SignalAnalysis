@@ -126,9 +126,9 @@ public sealed class RombergStrategy : IIntegrationStrategy
                 rCurr[j] = (factor4 * rCurr[j - 1] - rPrev[j - 1]) / (factor4 - 1.0);
             }
 
-            // Check for convergence: if the difference between the last two estimates is less than the specified epsilon, return the current estimate
-            if (i > 2 && Math.Abs(rPrev[i - 1] - rCurr[i]) < DefaultEpsilon)
-                return rCurr[i];
+            //// Check for convergence: if the difference between the last two estimates is less than the specified epsilon, return the current estimate
+            //if (i > 2 && Math.Abs(rPrev[i - 1] - rCurr[i]) < DefaultEpsilon)
+            //    return rCurr[i];
 
             // Swap rPrev and rCurr for the next iteration, as we only need the last two rows of the Romberg table
             var temp = rPrev;

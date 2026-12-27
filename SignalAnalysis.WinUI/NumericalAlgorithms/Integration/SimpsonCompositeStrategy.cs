@@ -5,6 +5,8 @@ namespace SignalAnalysis.NumericalAlgorithms;
 
 public sealed class SimpsonCompositeStrategy : IIntegrationStrategy
 {
+    private static readonly SimpsonRule8Strategy _fallbackStrategy = new();
+
     /// <summary>
     /// Computes the numerical integral using Simpson's composite rule. Data is assumed to be uniformly spaced.
     /// </summary>
@@ -28,7 +30,7 @@ public sealed class SimpsonCompositeStrategy : IIntegrationStrategy
         // If the number of segments is less than 8, use Simpson's 3/8 rule instead
         if (segments < 8)
         {
-            return new SimpsonRule8Strategy().Compute(function, lowerLimit, upperLimit, segments, absoluteIntegral);
+            return _fallbackStrategy.Compute(function, lowerLimit, upperLimit, segments, absoluteIntegral);
         }
 
         double step = (upperLimit - lowerLimit) / segments;
@@ -55,7 +57,7 @@ public sealed class SimpsonCompositeStrategy : IIntegrationStrategy
     /// <param name="samples">The sampled values.</param>
     /// <param name="samplingFrequency">The number of samples per unit of time.</param>
     /// <param name="absoluteIntegral">Whether each sample is converted to its absolute value before integration.</param>
-    /// <returns>The estimated integral, or 0 when fewer than eight segments are available.</returns>
+    /// <returns>The estimated integral, or the Simpson's 3/8 rule result when fewer than eight segments are available.</returns>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the <paramref name="samplingFrequency"/> is negative or zero.</exception>
     public double ComputeFromSamples(ReadOnlySpan<double> samples, double samplingFrequency, bool absoluteIntegral)
     {
@@ -66,7 +68,7 @@ public sealed class SimpsonCompositeStrategy : IIntegrationStrategy
 
         if (segments < 8)
         {
-            return new SimpsonRule8Strategy().ComputeFromSamples(samples, samplingFrequency, absoluteIntegral);
+            return _fallbackStrategy.ComputeFromSamples(samples, samplingFrequency, absoluteIntegral);
         }
 
         double result = 17.0 * (functionAbs(samples[0]) + functionAbs(samples[^1]))
