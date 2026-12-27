@@ -1,4 +1,5 @@
 ﻿using SignalAnalysis.Contracts.Numerical;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace SignalAnalysis.NumericalAlgorithms;
 
@@ -22,7 +23,13 @@ public sealed class SimpsonCompositeStrategy : IIntegrationStrategy
         ArgumentNullException.ThrowIfNull(function);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(segments);
 
-        if (segments < 8 || lowerLimit >= upperLimit) return 0.0;
+        if (lowerLimit >= upperLimit) return 0.0;
+
+        // If the number of segments is less than 8, use Simpson's 3/8 rule instead
+        if (segments < 8)
+        {
+            return new SimpsonRule8Strategy().Compute(function, lowerLimit, upperLimit, segments, absoluteIntegral);
+        }
 
         double step = (upperLimit - lowerLimit) / segments;
 
@@ -57,7 +64,10 @@ public sealed class SimpsonCompositeStrategy : IIntegrationStrategy
         int n = samples.Length;
         int segments = n - 1;
 
-        if (segments < 8) return 0.0;
+        if (segments < 8)
+        {
+            return new SimpsonRule8Strategy().ComputeFromSamples(samples, samplingFrequency, absoluteIntegral);
+        }
 
         double result = 17.0 * (functionAbs(samples[0]) + functionAbs(samples[^1]))
                       + 59.0 * (functionAbs(samples[1]) + functionAbs(samples[^2]))
