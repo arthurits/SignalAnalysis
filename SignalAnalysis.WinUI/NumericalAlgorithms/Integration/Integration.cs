@@ -126,7 +126,7 @@ internal static class Integration
     {
         ArgumentNullException.ThrowIfNull(array);
         
-        if (lowerIndex < 0 || upperIndex <= lowerIndex)
+        if (lowerIndex < 0 || upperIndex < lowerIndex)
             throw new ArgumentOutOfRangeException(nameof(lowerIndex));
         
         if (upperIndex >= array.Length)

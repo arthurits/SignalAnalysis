@@ -184,6 +184,7 @@ public class IntegrationTests
         double result = Integration.Integrate(samples, IntegrationMethod.TrapezoidalUniformRule, lowerIndex: 1, upperIndex: 3, samplingFrequency: 1.0);
         Assert.AreEqual(8.0, result, Tol);
     }
+
     [TestMethod]
     public void Integrate_InvalidInputs_ThrowsExpectedExceptions()
     {
