@@ -118,12 +118,12 @@ public partial class AppSettings : ObservableObject
     public partial bool ShowBoxPlot { get; set; } = true;
 
     [ObservableProperty]
-    [JsonPropertyName("Default derivative method")]
-    public partial int DefaultDerivativeMethod { get; set; } = 2;
-
-    [ObservableProperty]
     [JsonPropertyName("Compute derivative")]
     public partial bool ComputeDerivative { get; set; } = true;
+
+    [ObservableProperty]
+    [JsonPropertyName("Default derivative method")]
+    public partial int DefaultDerivativeMethod { get; set; } = 2;
 
     [ObservableProperty]
     [JsonPropertyName("Compute integration")]
