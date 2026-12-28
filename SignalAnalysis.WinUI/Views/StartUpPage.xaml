@@ -162,7 +162,8 @@
                                                       Box="{x:Bind ViewModel.BoxPlotData}"
                                                       PlotTitle="{x:Bind ViewModel.StrBoxPlotTitle}"
                                                       XAxisTitle="{x:Bind ViewModel.StrBoxPlotXAxisTitle}"
-                                                      YAxisTitle="{x:Bind ViewModel.StrBoxPlotYAxisTitle}">
+                                                      YAxisTitle="{x:Bind ViewModel.StrBoxPlotYAxisTitle}"
+                                                      Visibility="{x:Bind ViewModel.ShowBoxPlot, Mode=OneWay}">
                                 </controls:BoxPlotView>
                             </Grid>
                         </Border>

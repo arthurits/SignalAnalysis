@@ -73,6 +73,75 @@
                     <ToggleSwitch IsOn="{Binding RememberFileDialogPath, Mode=TwoWay}" OnContent="{Binding StrActivate}" OffContent="{Binding StrDeactivate}"/>
                 </controls:SettingsCard>
 
+                <!-- Numerical algorithms -->
+                <TextBlock Text="{Binding StrNumericalAlgorithms}" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0, 12, 0, 0"/>
+
+                <controls:SettingsCard x:Name="computeDescriptiveStatistics"
+                    Description="{x:Bind ViewModel.StrComputeDescriptiveStatisticsDescription}"
+                    Header="{x:Bind ViewModel.StrComputeDescriptiveStatisticsHeader}"
+                    HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                    <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeDescriptiveStatistics, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
+                </controls:SettingsCard>
+
+                <controls:SettingsCard x:Name="showBoxPlot"
+                        Description="{x:Bind ViewModel.StrShowBoxPlotDescription}"
+                        Header="{x:Bind ViewModel.StrShowBoxPlotHeader}"
+                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                    <ToggleSwitch IsOn="{x:Bind ViewModel.ShowBoxPlot, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
+                </controls:SettingsCard>
+
+                <controls:SettingsCard x:Name="computeDerivative"
+                        Description="{x:Bind ViewModel.StrComputeDerivativeDescription}"
+                        Header="{x:Bind ViewModel.StrComputeDerivativeHeader}"
+                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                    <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeDerivative, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
+                </controls:SettingsCard>
+
+                <controls:SettingsCard x:Name="computeIntegral"
+                        Description="{x:Bind ViewModel.StrComputeIntegralDescription}"
+                        Header="{x:Bind ViewModel.StrComputeIntegralHeader}"
+                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                    <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeIntegral, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
+                </controls:SettingsCard>
+
+                <controls:SettingsCard x:Name="computeFractalDimension"
+                        Description="{x:Bind ViewModel.StrComputeFractalDimensionDescription}"
+                        Header="{x:Bind ViewModel.StrComputeFractalDimensionHeader}"
+                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                    <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeFractalDimension, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
+                </controls:SettingsCard>
+
+                <controls:SettingsCard x:Name="computeFourierTransform"
+                        Description="{x:Bind ViewModel.StrComputeFourierTransformDescription}"
+                        Header="{x:Bind ViewModel.StrComputeFourierTransformHeader}"
+                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                    <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeFourierTransform, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
+                </controls:SettingsCard>
+
+                <controls:SettingsExpander x:Name="computeEntropy"
+                        Description="{x:Bind ViewModel.StrComputeEntropyDescription}"
+                        Header="{x:Bind ViewModel.StrComputeEntropyHeader}"
+                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                    <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeEntropy, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard x:Name="cardEntropyThreshold"
+                            Header="{x:Bind ViewModel.StrEntropyThresholdHeader}"
+                            HeaderIcon="{ui:FontIcon Glyph=&#xEDA8;}"
+                            Description="{x:Bind ViewModel.StrEntropyThresholdDescription}">
+                            <Slider Minimum="0" Maximum="10" Value="{x:Bind ViewModel.EntropyThreshold, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard x:Name="cardEntropyDimension"
+                            Header="{x:Bind ViewModel.StrEntropyDimensionHeader}"
+                            HeaderIcon="{ui:FontIcon Glyph=&#xEDA8;}"
+                            Description="{x:Bind ViewModel.StrEntropyDimensionDescription}">
+                            <Slider Minimum="0" Maximum="10" Value="{x:Bind ViewModel.EntropyDimension, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
+
+                <!-- Plot view -->
+                <TextBlock Text="{Binding StrPlotView}" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0, 12, 0, 0"/>
+
                 <!--Reset settings button-->
                 <Button x:Name="BtnReset"
                         Margin="{StaticResource SmallTopMargin}"

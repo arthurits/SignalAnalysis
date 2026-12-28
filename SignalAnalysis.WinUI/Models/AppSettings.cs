@@ -105,27 +105,54 @@ public partial class AppSettings : ObservableObject
     [JsonPropertyName("Launch app on startup")]
     public bool LaunchAtStartup { get; set; } = false;
 
+    /// <summary>
+    /// Numerical algorithms settins
+    /// </summary>
+    
+    [ObservableProperty]
+    [JsonPropertyName("Compute descriptive statistics")]
+    public partial bool ComputeDescriptiveStatistics { get; set; } = true;
+    
+    [ObservableProperty]
+    [JsonPropertyName("Show box plot")]
+    public partial bool ShowBoxPlot { get; set; } = true;
 
+    [ObservableProperty]
+    [JsonPropertyName("Compute derivative")]
+    public partial bool ComputeDerivative { get; set; } = true;
+
+    [ObservableProperty]
     [JsonPropertyName("Default derivative method")]
-    public int DefaultDerivativeMethod = 2;
-
-    /// <summary>
-    /// Maximum number of tasks or subtasks
-    /// </summary>
-    [ObservableProperty]
-    [JsonPropertyName("Maximum number of tasks")]
-    public partial int MaxTasks { get; set; } = 10;
+    public partial int DefaultDerivativeMethod { get; set; } = 2;
 
     [ObservableProperty]
-    [JsonPropertyName("Suplicate subtasks")]
-    public partial bool DuplicateSubTasks { get; set; } = false;
+    [JsonPropertyName("Compute integration")]
+    public partial bool ComputeIntegration { get; set; } = true;
 
-    /// <summary>
-    /// Maximum number of tasks for CLI. Above that, the VLI calculation will be used.
-    /// </summary>
     [ObservableProperty]
-    [JsonPropertyName("Maximum number of tasks for CLI")]
-    public partial int MaxTasksCLI { get; set; } = 10;
+    [JsonPropertyName("Default integration method")]
+    public partial int DefaultIntegrationMethod { get; set; } = 2;
+
+    [ObservableProperty]
+    [JsonPropertyName("Compute fractal dimension")]
+    public partial bool ComputeFractalDimension { get; set; } = false;
+
+    [ObservableProperty]
+    [JsonPropertyName("Compute Fourier transform")]
+    public partial bool ComputeFourierTransform { get; set; } = true;
+
+    [ObservableProperty]
+    [JsonPropertyName("Compute entropy")]
+    public partial bool ComputeEntropy { get; set; } = false;
+
+    [ObservableProperty]
+    [JsonPropertyName("Entropy threshold")]
+    public partial double EntropyThreshold { get; set; } = 0.2;
+
+    [ObservableProperty]
+    [JsonPropertyName("Entropy dimension")]
+    public partial double EntropyDimension { get; set; } = 2.0;
+
 
     [JsonIgnore]
     public string? AppPath { get; set; } = Path.GetDirectoryName(Environment.ProcessPath);

@@ -13,6 +13,8 @@ public partial class StartUpViewModel: ObservableRecipient
     // Services
     private readonly AppSettings _appSettings;
     private readonly ILocalSettingsService<AppSettings> _settingsService;
+    // Dictionary to map setting names to their corresponding handlers
+    private readonly Dictionary<string, Action<object?>> _settingHandlers;
     private readonly ILocalizationService _localizationService;
 
     public ObservableCollection<PlotSeries> PlotSeries = [];
@@ -33,6 +35,9 @@ public partial class StartUpViewModel: ObservableRecipient
     public partial ObservableCollection<ScatterSeries> WindowData { get; set; } = [];
     [ObservableProperty]
     public partial ObservableCollection<ScatterSeries> WindowedData { get; set; } = [];
+
+    [ObservableProperty]
+    public partial bool ShowBoxPlot { get; set; }
 
     [ObservableProperty]
     public partial bool PlotSaveEnabled { get; set; } = true;
@@ -79,8 +84,16 @@ public partial class StartUpViewModel: ObservableRecipient
         // Load settings
         _appSettings = settings.GetValues;
         _settingsService = settings;
-        // _settingsService.SettingChanged += OnSettingChanged;
+        // Initialize the dictionary with setting names and their corresponding handlers
+        _settingHandlers = new Dictionary<string, Action<object?>>
+        {
+            [nameof(AppSettings.ShowBoxPlot)] = OnShowBoxPlotChanged
+        };
+        _settingsService.SettingChanged -= OnSettingsChanged;
+        _settingsService.SettingChanged += OnSettingsChanged;
         SelectedDerivativeIndex = _appSettings.DefaultDerivativeMethod;
+
+        ShowBoxPlot = _appSettings.ShowBoxPlot;
 
         // Subscribe to localization service events
         _localizationService = localizationService;
@@ -108,7 +121,8 @@ public partial class StartUpViewModel: ObservableRecipient
 
     public void Dispose()
     {
-        _localizationService.LanguageChanged -= OnLanguageChanged;
+        _settingsService.SettingChanged         -= OnSettingsChanged;
+        _localizationService.LanguageChanged    -= OnLanguageChanged;
     }
 
     partial void OnDocumentDtoChanged(DocumentBase oldValue, DocumentBase newValue)

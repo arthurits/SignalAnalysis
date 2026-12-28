@@ -10,7 +10,7 @@ public interface ILocalSettingsService<T>
     event EventHandler<SettingChangedEventArgs> SettingChanged;
 
     // Notify that a setting has changed
-    void NotifySettingChanged(string propertyName, object? newValue);
+    void NotifySettingChanged(string propertyName, object? newValue, object? oldValue);
 
     // Read and save settings using a key-value pair approach
     Task<TValue?> ReadSettingKeyAsync<TValue>(string key);
@@ -30,8 +30,9 @@ public interface ILocalSettingsService<T>
     Task DeleteSettingFileAsync(string filePath);
 }
 
-public class SettingChangedEventArgs(string name, object? value) : EventArgs
+public class SettingChangedEventArgs(string name, object? newValue, object? oldValue) : EventArgs
 {
     public string PropertyName { get; } = name;
-    public object? NewValue { get; } = value;
+    public object? NewValue { get; } = newValue;
+    public object? OldValue { get; } = oldValue;
 }
