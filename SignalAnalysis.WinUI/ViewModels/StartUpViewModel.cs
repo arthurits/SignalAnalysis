@@ -13,6 +13,8 @@ public partial class StartUpViewModel: ObservableRecipient
     // Services
     private readonly AppSettings _appSettings;
     private readonly ILocalSettingsService<AppSettings> _settingsService;
+    // Dictionary to map setting names to their corresponding handlers
+    private readonly Dictionary<string, Action<object?>> _settingHandlers;
     private readonly ILocalizationService _localizationService;
 
     public ObservableCollection<PlotSeries> PlotSeries = [];
@@ -82,6 +84,11 @@ public partial class StartUpViewModel: ObservableRecipient
         // Load settings
         _appSettings = settings.GetValues;
         _settingsService = settings;
+        // Initialize the dictionary with setting names and their corresponding handlers
+        _settingHandlers = new Dictionary<string, Action<object?>>
+        {
+            [nameof(AppSettings.ShowBoxPlot)] = OnShowBoxPlotChanged
+        };
         _settingsService.SettingChanged -= OnSettingsChanged;
         _settingsService.SettingChanged += OnSettingsChanged;
         SelectedDerivativeIndex = _appSettings.DefaultDerivativeMethod;
