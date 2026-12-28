@@ -97,13 +97,13 @@
     <value>Integration algorithm</value>
   </data>
   <data name="StrEntropyDimensionDescription" xml:space="preserve">
-    <value>Entropy threshold</value>
+    <value>Entropy dimension (m)</value>
   </data>
   <data name="StrEntropyDimensionHeader" xml:space="preserve">
     <value>Dimension</value>
   </data>
   <data name="StrEntropyThresholdDescription" xml:space="preserve">
-    <value>Entropy threshold</value>
+    <value>Entropy threshold (r)</value>
   </data>
   <data name="StrEntropyThresholdHeader" xml:space="preserve">
     <value>Threshold</value>
