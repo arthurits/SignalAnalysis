@@ -79,7 +79,8 @@ public partial class StartUpViewModel: ObservableRecipient
         // Load settings
         _appSettings = settings.GetValues;
         _settingsService = settings;
-        // _settingsService.SettingChanged += OnSettingChanged;
+        _settingsService.SettingChanged -= OnSettingsChanged;
+        _settingsService.SettingChanged += OnSettingsChanged;
         SelectedDerivativeIndex = _appSettings.DefaultDerivativeMethod;
 
         // Subscribe to localization service events
@@ -108,7 +109,8 @@ public partial class StartUpViewModel: ObservableRecipient
 
     public void Dispose()
     {
-        _localizationService.LanguageChanged -= OnLanguageChanged;
+        _settingsService.SettingChanged         -= OnSettingsChanged;
+        _localizationService.LanguageChanged    -= OnLanguageChanged;
     }
 
     partial void OnDocumentDtoChanged(DocumentBase oldValue, DocumentBase newValue)
