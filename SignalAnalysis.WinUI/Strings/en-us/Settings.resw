@@ -45,8 +45,68 @@
   <data name="StrAppSettings" xml:space="preserve">
     <value>App settings</value>
   </data>
+  <data name="StrComputeDerivativeDescription" xml:space="preserve">
+    <value>Compute numerical derivative</value>
+  </data>
+  <data name="StrComputeDerivativeHeader" xml:space="preserve">
+    <value>Derivative</value>
+  </data>
+  <data name="StrComputeDescriptiveStatisticsDescription" xml:space="preserve">
+    <value>Compute basic descriptive statistics (max, min, etc.)</value>
+  </data>
+  <data name="StrComputeDescriptiveStatisticsHeader" xml:space="preserve">
+    <value>Descriptive statistics</value>
+  </data>
+  <data name="StrComputeEntropyDescription" xml:space="preserve">
+    <value>Compute the entropy</value>
+  </data>
+  <data name="StrComputeEntropyHeader" xml:space="preserve">
+    <value>Entropy</value>
+  </data>
+  <data name="StrComputeFourierTransformDescription" xml:space="preserve">
+    <value>Compute the Fourier transform</value>
+  </data>
+  <data name="StrComputeFourierTransformHeader" xml:space="preserve">
+    <value>Fourier transform</value>
+  </data>
+  <data name="StrComputeFractalDimensionDescription" xml:space="preserve">
+    <value>Compute the fractal dimension</value>
+  </data>
+  <data name="StrComputeFractalDimensionHeader" xml:space="preserve">
+    <value>Fractal dimension</value>
+  </data>
+  <data name="StrComputeIntegralDescription" xml:space="preserve">
+    <value>Compute numerical integral</value>
+  </data>
+  <data name="StrComputeIntegralHeader" xml:space="preserve">
+    <value>Integration</value>
+  </data>
   <data name="StrDeactivate" xml:space="preserve">
     <value>Deactivate</value>
+  </data>
+  <data name="StrDefaultDerivativeAlgorithmDescription" xml:space="preserve">
+    <value>Derivative algorithm</value>
+  </data>
+  <data name="StrDefaultDerivativeAlgorithmHeader" xml:space="preserve">
+    <value>Derivative algorithm</value>
+  </data>
+  <data name="StrDefaultIntegralAlgorithmDescription" xml:space="preserve">
+    <value>Integration algorithm</value>
+  </data>
+  <data name="StrDefaultIntegralAlgorithmHeader" xml:space="preserve">
+    <value>Integration algorithm</value>
+  </data>
+  <data name="StrEntropyDimensionDescription" xml:space="preserve">
+    <value>Entropy threshold</value>
+  </data>
+  <data name="StrEntropyDimensionHeader" xml:space="preserve">
+    <value>Dimension</value>
+  </data>
+  <data name="StrEntropyThresholdDescription" xml:space="preserve">
+    <value>Entropy threshold</value>
+  </data>
+  <data name="StrEntropyThresholdHeader" xml:space="preserve">
+    <value>Threshold</value>
   </data>
   <data name="StrFilepathDescription" xml:space="preserve">
     <value>Activate this option to remember the previous path in all open/save-file dialogs</value>
@@ -62,6 +122,12 @@
   </data>
   <data name="StrResetButton" xml:space="preserve">
     <value>Reset settings</value>
+  </data>
+  <data name="StrShowBoxPlotDescription" xml:space="preserve">
+    <value>Show box plot</value>
+  </data>
+  <data name="StrShowBoxPlotHeader" xml:space="preserve">
+    <value>Box plot</value>
   </data>
   <data name="StrThemeDescription" xml:space="preserve">
     <value>Select the app's color theme</value>
