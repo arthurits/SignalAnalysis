@@ -120,6 +120,24 @@
   <data name="StrLanguageHeader" xml:space="preserve">
     <value>Language</value>
   </data>
+  <data name="StrNumericalAlgorithms" xml:space="preserve">
+    <value>Numerical algorithms</value>
+  </data>
+  <data name="StrPlotLineWidthDescription" xml:space="preserve">
+    <value>Sets the plots' line width</value>
+  </data>
+  <data name="StrPlotLineWidthHeader" xml:space="preserve">
+    <value>Line width</value>
+  </data>
+  <data name="StrPlotPaletteDescription" xml:space="preserve">
+    <value>Sets the plots' color palette</value>
+  </data>
+  <data name="StrPlotPaletteHeader" xml:space="preserve">
+    <value>Palette</value>
+  </data>
+  <data name="StrPlotView" xml:space="preserve">
+    <value>Plots</value>
+  </data>
   <data name="StrResetButton" xml:space="preserve">
     <value>Reset settings</value>
   </data>

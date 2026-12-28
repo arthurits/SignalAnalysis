@@ -59,10 +59,9 @@ public class LocalSettingsService : ILocalSettingsService<AppSettings>
 
     }
 
-
-    public void NotifySettingChanged(string propertyName, object? newValue)
+    public void NotifySettingChanged(string propertyName, object? newValue, object? oldValue)
     {
-        SettingChanged?.Invoke(this, new SettingChangedEventArgs(propertyName, newValue));
+        SettingChanged?.Invoke(this, new SettingChangedEventArgs(propertyName, newValue, oldValue));
     }
 
     /// <summary>

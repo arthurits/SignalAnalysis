@@ -31,7 +31,10 @@ public partial class SettingsViewModel : ObservableRecipient
     public partial string StrLanguageHeader { get; set; } = string.Empty;
     [ObservableProperty]
     public partial string StrLanguageDescription { get; set; } = string.Empty;
-    
+
+
+    [ObservableProperty]
+    public partial string StrNumericalAlgorithms { get; set; } = string.Empty;
     [ObservableProperty]
     public partial string StrComputeDescriptiveStatisticsHeader { get; set; } = string.Empty;
     [ObservableProperty]
@@ -76,6 +79,17 @@ public partial class SettingsViewModel : ObservableRecipient
     public partial string StrEntropyDimensionHeader { get; set; } = string.Empty;
     [ObservableProperty]
     public partial string StrEntropyDimensionDescription { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string StrPlotView { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string StrPlotLineWidthHeader { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string StrPlotLineWidthDescription { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string StrPlotPaletteHeader { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string StrPlotPaletteDescription { get; set; } = string.Empty;
 
 
     [ObservableProperty]
@@ -130,6 +144,7 @@ public partial class SettingsViewModel : ObservableRecipient
 
 
         // Numerical algorithms settings cards
+        StrNumericalAlgorithms = "StrNumericalAlgorithms".GetLocalized("Settings");
         StrComputeDescriptiveStatisticsHeader = "StrComputeDescriptiveStatisticsHeader".GetLocalized("Settings");
         StrComputeDescriptiveStatisticsDescription = "StrComputeDescriptiveStatisticsDescription".GetLocalized("Settings");
         StrShowBoxPlotHeader = "StrShowBoxPlotHeader".GetLocalized("Settings");
@@ -152,6 +167,13 @@ public partial class SettingsViewModel : ObservableRecipient
         StrEntropyThresholdDescription = "StrEntropyThresholdDescription".GetLocalized("Settings");
         StrEntropyDimensionHeader = "StrEntropyDimensionHeader".GetLocalized("Settings");
         StrEntropyDimensionDescription = "StrEntropyDimensionDescription".GetLocalized("Settings");
+
+        // Plots view
+        StrPlotView = "StrPlotView".GetLocalized("Settings");
+        StrPlotLineWidthHeader = "StrPlotLineWidthHeader".GetLocalized("Settings");
+        StrPlotLineWidthDescription = "StrPlotLineWidthDescription".GetLocalized("Settings");
+        StrPlotPaletteHeader = "StrPlotPaletteHeader".GetLocalized("Settings");
+        StrPlotPaletteDescription = "StrPlotPaletteDescription".GetLocalized("Settings");
 
         // Reset button
         StrResetButton = "StrResetButton".GetLocalized("Settings");

@@ -32,6 +32,8 @@ public partial class SettingsViewModel : ObservableRecipient
     [ObservableProperty]
     public partial int WindowHeight { get; set; }
 
+    public string WindowSizeDescription => string.Format(StrWindowSize, _mainWindowService.WindowWidth, _mainWindowService.WindowHeight);
+    public string WindowPositionDescription => string.Format(StrWindowPosition, _mainWindowService.WindowTop, _mainWindowService.WindowLeft);
 
     [ObservableProperty]
     public partial int Theme { get; set; } = 0;
@@ -45,9 +47,25 @@ public partial class SettingsViewModel : ObservableRecipient
     [ObservableProperty]
     public partial bool RememberFileDialogPath { get; set; }
 
-    public string WindowSizeDescription => string.Format(StrWindowSize, _mainWindowService.WindowWidth, _mainWindowService.WindowHeight);
+    [ObservableProperty]
+    public partial bool ComputeDescriptiveStatistics { get; set; }
+    [ObservableProperty]
+    public partial bool ShowBoxPlot { get; set; }
+    [ObservableProperty]
+    public partial bool ComputeDerivative { get; set; }
+    [ObservableProperty]
+    public partial bool ComputeIntegral { get; set; }
+    [ObservableProperty]
+    public partial bool ComputeFractalDimension { get; set; }
+    [ObservableProperty]
+    public partial bool ComputeFourierTransform { get; set; }
+    [ObservableProperty]
+    public partial bool ComputeEntropy { get; set; }
+    [ObservableProperty]
+    public partial double EntropyThreshold { get; set; }
+    [ObservableProperty]
+    public partial double EntropyDimension { get; set; }
 
-    public string WindowPositionDescription => string.Format(StrWindowPosition, _mainWindowService.WindowTop, _mainWindowService.WindowLeft);
 
     [ObservableProperty]
     public partial bool IsResetVisible { get; set; } = false;
@@ -236,7 +254,7 @@ public partial class SettingsViewModel : ObservableRecipient
         pocoProp?.SetValue(_appSettings, newValue);
 
         // Notify the settings service that a setting has changed
-        _settingsService.NotifySettingChanged(e.PropertyName!, newValue);
+        _settingsService.NotifySettingChanged(e.PropertyName!, newValue, null);
 
         // Set the reset button visibility
         if (IsResetVisible == false)

@@ -35,6 +35,9 @@ public partial class StartUpViewModel: ObservableRecipient
     public partial ObservableCollection<ScatterSeries> WindowedData { get; set; } = [];
 
     [ObservableProperty]
+    public partial bool ShowBoxPlot { get; set; }
+
+    [ObservableProperty]
     public partial bool PlotSaveEnabled { get; set; } = true;
     [ObservableProperty]
     public partial bool PlotLegendChecked { get; set; } = true;
@@ -82,6 +85,8 @@ public partial class StartUpViewModel: ObservableRecipient
         _settingsService.SettingChanged -= OnSettingsChanged;
         _settingsService.SettingChanged += OnSettingsChanged;
         SelectedDerivativeIndex = _appSettings.DefaultDerivativeMethod;
+
+        ShowBoxPlot = _appSettings.ShowBoxPlot;
 
         // Subscribe to localization service events
         _localizationService = localizationService;
