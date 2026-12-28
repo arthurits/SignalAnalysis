@@ -71,7 +71,18 @@ internal static class Integration
             absoluteIntegral);
     }
 
-    // 2) Derivate con step en lugar de segments
+    /// <summary>
+    /// Integrates a function using the step size to determine the number of segments as an integer.
+    /// </summary>
+    /// <remarks>The upper limit is adjusted to align with the calculated number of segments.</remarks>
+    /// <param name="function">The function to integrate.</param>
+    /// <param name="method">The numerical integration method.</param>
+    /// <param name="lowerLimit">The lower bound of the integration interval.</param>
+    /// <param name="upperLimit">The upper bound of the integration interval.</param>
+    /// <param name="step">The interval width used to calculate the integration segments.</param>
+    /// <param name="absoluteIntegral"><see langword="True"/> if the absolute integral value is computed. <see langword="False"/> if positive and negative areas are computed and compensated</param>
+    /// <param name="roundupSegments"><see langword="True"/> if the data array should be increased to fit the required algorithm length. <see langword="False"/> (default value) otherwise</param>
+    /// <returns>The numerical integral, or zero when the interval contains no complete segments.</returns>
     internal static double Integrate(
         Func<double, double> function,
         IntegrationMethod method,
@@ -97,7 +108,18 @@ internal static class Integration
             roundupSegments);
     }
 
-    // 3) Derivate con número de puntos (points)
+    /// <summary>
+    /// Integrates a function over an interval using the number of points to determine the integration segments.
+    /// </summary>
+    /// <param name="function">The function to integrate.</param>
+    /// <param name="method">The numerical integration method.</param>
+    /// <param name="lowerLimit">The lower bound of the integration interval.</param>
+    /// <param name="upperLimit">The upper bound of the integration interval.</param>
+    /// <param name="points">The number of points used by the integration method.</param>
+    /// <param name="absoluteIntegral"><see langword="True"/> if the absolute integral value is computed. <see langword="False"/> if positive and negative areas are computed and compensated</param>
+    /// <param name="roundupSegments"><see langword="True"/> if the data array should be increased to fit the required algorithm length. <see langword="False"/> (default value) otherwise</param>
+    /// <returns>The calculated integral.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when points is less than 2.</exception>
     internal static double Integrate(
         Func<double, double> function,
         IntegrationMethod method,
@@ -110,10 +132,23 @@ internal static class Integration
         if (points < 2)
             throw new ArgumentOutOfRangeException(nameof(points));
 
-        return Integrate(function, method, lowerLimit, upperLimit, points + 1, absoluteIntegral, roundupSegments);
+        return Integrate(function, method, lowerLimit, upperLimit, points - 1, absoluteIntegral, roundupSegments);
     }
 
-    // 4) Integrate a partir de array de muestras
+    /// <summary>
+    /// Integrates a range of values in an array using the specified integration method.
+    /// </summary>
+    /// <remarks>The upper index is limited to the final index in the array. A range containing fewer than two
+    /// values returns zero.</remarks>
+    /// <param name="array">The sampled values to integrate.</param>
+    /// <param name="method">The integration method.</param>
+    /// <param name="lowerIndex">The zero-based index of the first value to integrate.</param>
+    /// <param name="upperIndex">The zero-based index of the last value to integrate.</param>
+    /// <param name="samplingFrequency">The sampling frequency used to calculate the integral.</param>
+    /// <param name="absoluteIntegral"><see langword="True"/> if the absolute integral value is computed. <see langword="False"/> if positive and negative areas are computed and compensated</param>
+    /// <param name="pad">Whether to pad the data before integration.</param>
+    /// <returns>The integral of the selected range.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">The lower index is negative or the upper index is less than the lower index.</exception>
     internal static double Integrate(
         double[] array,
         IntegrationMethod method = IntegrationMethod.TrapezoidalUniformRule,
@@ -149,7 +184,17 @@ internal static class Integration
     }
 
 
-    // 5) Sobrecarga base sobre ReadOnlySpan<double> (gestiona el padding sin alojar memoria innecesaria)
+    /// <summary>
+    /// Integrates a sequence of samples using the selected numerical integration method.
+    /// </summary>
+    /// <remarks>Padding, when enabled, repeats the final sample and removes the artificial contribution from
+    /// the returned integral.</remarks>
+    /// <param name="samples">The sampled values to integrate.</param>
+    /// <param name="method">The numerical integration method to apply.</param>
+    /// <param name="samplingFrequency">The number of samples per unit of time.</param>
+    /// <param name="absoluteIntegral"><see langword="True"/> if the absolute integral value is computed. <see langword="False"/> if positive and negative areas are computed and compensated</param>
+    /// <param name="pad">Whether to pad the samples when required by the selected integration method.</param>
+    /// <returns>The calculated integral; returns 0 if fewer than two samples are provided.</returns>
     internal static double Integrate(
         ReadOnlySpan<double> samples,
         IntegrationMethod method = IntegrationMethod.TrapezoidalUniformRule,
