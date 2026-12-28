@@ -1,7 +1,7 @@
 ﻿using SignalAnalysis.Contracts.Numerical;
 using SignalAnalysis.Enumerations;
 using System.Buffers;
-using System.Collections.ObjectModel;
+using System.Collections.Frozen;
 using System.Numerics;
 
 namespace SignalAnalysis.NumericalAlgorithms;
@@ -12,9 +12,8 @@ namespace SignalAnalysis.NumericalAlgorithms;
 internal static class Integration
 {
 
-    private static readonly IReadOnlyDictionary<IntegrationMethod, IIntegrationStrategy> _strategies =
-        new ReadOnlyDictionary<IntegrationMethod, IIntegrationStrategy>(
-            new Dictionary<IntegrationMethod, IIntegrationStrategy>
+    private static readonly FrozenDictionary<IntegrationMethod, IIntegrationStrategy> _strategies =
+        new Dictionary<IntegrationMethod, IIntegrationStrategy>
             {
                 { IntegrationMethod.LeftPointRule, new LeftPointRuleStrategy() },
                 { IntegrationMethod.MidPointRule, new MidPointRuleStrategy() },
@@ -24,7 +23,7 @@ internal static class Integration
                 { IntegrationMethod.SimpsonRule8, new SimpsonRule8Strategy() },
                 { IntegrationMethod.SimpsonComposite, new SimpsonCompositeStrategy() },
                 { IntegrationMethod.Romberg, new RombergStrategy() },
-            });
+            }.ToFrozenDictionary();
 
     private static IIntegrationStrategy GetStrategy(IntegrationMethod method)
     {
