@@ -144,8 +144,10 @@
 
                 <controls:SettingsCard x:Name="plotPalette"
                         Description="{x:Bind ViewModel.StrPlotPaletteDescription}"
-                        Header="{x:Bind ViewModel.StrPlotPaletteHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                        Header="{x:Bind ViewModel.StrPlotPaletteHeader}">
+                        <controls:SettingsCard.HeaderIcon>
+                            <ImageIcon Source="/Assets/ColorPaletteIcon.svg"/>
+                        </controls:SettingsCard.HeaderIcon>
                     <ComboBox x:Name="plotPaletteCombo"
                           AutomationProperties.Name="Plot palette"
                           ItemsSource="{x:Bind ViewModel.PlotPalettes}"

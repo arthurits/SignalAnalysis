@@ -123,24 +123,6 @@
                                                   Width="120"/>
                                         </StackPanel>
                                     </AppBarElementContainer>
-                                    <AppBarSeparator/>
-                                    <AppBarElementContainer VerticalAlignment="Center">
-                                        <StackPanel x:Name="plotPalettePanel"
-                                                    Orientation="Horizontal"
-                                                    Margin="8,0,0,0">
-                                            <Image Source="/Assets/ColorPaletteIcon.svg"
-                                                   ToolTipService.ToolTip="{x:Bind ViewModel.StrButtonPlotPaletteToolTip}"
-                                                   Margin="0,0,8,0"
-                                                   Width="16"
-                                                   Height="16"/>
-                                            <ComboBox x:Name="plotPaletteCombo"
-                                                      AutomationProperties.Name="Plot palette"
-                                                      ToolTipService.ToolTip="{x:Bind ViewModel.StrButtonPlotPaletteToolTip}"
-                                                      ItemsSource="{x:Bind PlotPalettes}"
-                                                      SelectedValue="{x:Bind ViewModel.PlotPalette, Mode=TwoWay}"
-                                                      Width="170"/>
-                                        </StackPanel>
-                                    </AppBarElementContainer>
                                 </CommandBar.PrimaryCommands>
                             </CommandBar>
                         </Border>
