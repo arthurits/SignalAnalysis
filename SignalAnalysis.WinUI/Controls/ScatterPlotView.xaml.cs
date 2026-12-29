@@ -139,17 +139,17 @@ public sealed partial class ScatterPlotView : UserControl
     #endregion
 
     #region LineWidth DependencyProperties
-    public static readonly DependencyProperty LineWidthProperty =
+    public static readonly DependencyProperty PlotLineWidthProperty =
         DependencyProperty.Register(
-            nameof(LineWidth),
+            nameof(PlotLineWidth),
             typeof(double),
             typeof(ScatterPlotView),
-            new PropertyMetadata(1.0, OnLineWidthChanged));
+            new PropertyMetadata(1, OnPlotLineWidthChanged));
 
-    public double LineWidth
+    public double PlotLineWidth
     {
-        get => (double)GetValue(LineWidthProperty);
-        set => SetValue(LineWidthProperty, value);
+        get => (double)GetValue(PlotLineWidthProperty);
+        set => SetValue(PlotLineWidthProperty, value);
     }
     #endregion
     
@@ -299,13 +299,13 @@ public sealed partial class ScatterPlotView : UserControl
 
         if (serie.UseSecondaryYAxis)
         {
-            scatter.LineWidth = 1f;
+            scatter.LineWidth = (float)PlotLineWidth;
             scatter.LinePattern = LinePattern.Solid;
             scatter.LineColor = color.Lighten(0.5f);
         }
         else
         {
-            scatter.LineWidth = 1f;
+            scatter.LineWidth = (float)PlotLineWidth;
             scatter.LinePattern = LinePattern.Solid;
         }
     }
@@ -419,7 +419,7 @@ public sealed partial class ScatterPlotView : UserControl
     #endregion
 
     #region Series style handling
-    private static void OnLineWidthChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    private static void OnPlotLineWidthChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var ctrl = (ScatterPlotView)d;
         ctrl.ApplyLineWidth((double)e.NewValue);

@@ -39,7 +39,7 @@ public partial class StartUpViewModel: ObservableRecipient
     [ObservableProperty]
     public partial bool ShowBoxPlot { get; set; }
     [ObservableProperty]
-    public partial int PlotLineWidth { get; set; }
+    public partial double PlotLineWidth { get; set; }
     [ObservableProperty]
     public partial bool PlotSaveEnabled { get; set; } = true;
     [ObservableProperty]

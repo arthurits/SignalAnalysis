@@ -28,7 +28,7 @@ public partial class StartUpViewModel : ObservableRecipient
         if (newValue is string paletteName)
         {
             var palette = ScottPlot.Palette.GetPalettes().FirstOrDefault(p => p.Name == paletteName);
-            if (palette != null)
+            if (palette is not null)
             {
                 SelectedPlotPalette = palette;
             }
@@ -37,9 +37,8 @@ public partial class StartUpViewModel : ObservableRecipient
 
     private void OnPlotLineWidthChanged(object? newValue, object? oldValue)
     {
-        if (newValue is int lineWidth)
+        if (newValue is double lineWidth)
         {
-            // Assuming you have a property for PlotLineWidth in your ViewModel
             PlotLineWidth = lineWidth;
         }
     }

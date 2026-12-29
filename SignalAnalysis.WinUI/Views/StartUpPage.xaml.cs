@@ -4,13 +4,10 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Imaging;
 
 using SignalAnalysis.Contracts.Services;
-using SignalAnalysis.Converters;
 using SignalAnalysis.Helpers;
 using SignalAnalysis.Models;
 using SignalAnalysis.ViewModels;
-using System.Data;
 using System.Diagnostics;
-using System.Globalization;
 using System.Text.Json;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage;
