@@ -4,13 +4,10 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Imaging;
 
 using SignalAnalysis.Contracts.Services;
-using SignalAnalysis.Converters;
 using SignalAnalysis.Helpers;
 using SignalAnalysis.Models;
 using SignalAnalysis.ViewModels;
-using System.Data;
 using System.Diagnostics;
-using System.Globalization;
 using System.Text.Json;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage;
@@ -26,8 +23,6 @@ public sealed partial class StartUpPage : Page, IDisposable
     public StartUpViewModel ViewModel { get; }
     private readonly ILocalizationService _localizationService;
 
-    private List<string> PlotPalettes { get; set; } = [];
-
     private bool rememberFileDialogPath;
 
     public StartUpPage()
@@ -37,9 +32,6 @@ public sealed partial class StartUpPage : Page, IDisposable
         ViewModel = App.GetService<StartUpViewModel>();
         DataContext = ViewModel;
         _localizationService = App.GetService<ILocalizationService>();
-
-        // Initialize the plot palettes
-        ScottPlot.Palette.GetPalettes().ToList().ForEach(x => PlotPalettes.Add(x.Name));
     }
 
     public void Dispose()
@@ -53,7 +45,7 @@ public sealed partial class StartUpPage : Page, IDisposable
         //maxTasks = _settings.MaxTasks;
         //ViewModel.MaxTasks = maxTasks;
 
-        plotPaletteCombo.SelectedValue = ViewModel.PlotPalette;
+        //plotPaletteCombo.SelectedValue = ViewModel.PlotPalette;
 
         //int items = DataTable.Items.Count;
         //AddButton.IsEnabled = items >= 0 && items < maxTasks;

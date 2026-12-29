@@ -123,7 +123,7 @@ public partial class AppSettings : ObservableObject
 
     [ObservableProperty]
     [JsonPropertyName("Default derivative method")]
-    public partial int DefaultDerivativeMethod { get; set; } = 2;
+    public partial int SelectedDerivativeIndex { get; set; } = 2;
 
     [ObservableProperty]
     [JsonPropertyName("Compute integration")]
@@ -131,7 +131,7 @@ public partial class AppSettings : ObservableObject
 
     [ObservableProperty]
     [JsonPropertyName("Default integration method")]
-    public partial int DefaultIntegrationMethod { get; set; } = 2;
+    public partial int SelectedIntegrationIndex { get; set; } = 3;
 
     [ObservableProperty]
     [JsonPropertyName("Compute fractal dimension")]
@@ -152,6 +152,17 @@ public partial class AppSettings : ObservableObject
     [ObservableProperty]
     [JsonPropertyName("Entropy dimension")]
     public partial double EntropyDimension { get; set; } = 2.0;
+
+
+    [ObservableProperty]
+    [JsonPropertyName("Plot line width")]
+    public partial double PlotLineWidth { get; set; } = 2.0;
+    [ObservableProperty]
+    [JsonPropertyName("Plot palette")]
+    public partial string SelectedPlotPalette { get; set; } = (new ScottPlot.Palettes.Nord()).Name;
+    [ObservableProperty]
+    [JsonPropertyName("Plot legend")]
+    public partial bool PlotLegend { get; set; } = true;
 
 
     [JsonIgnore]

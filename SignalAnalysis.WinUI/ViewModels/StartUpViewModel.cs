@@ -14,7 +14,7 @@ public partial class StartUpViewModel: ObservableRecipient
     private readonly AppSettings _appSettings;
     private readonly ILocalSettingsService<AppSettings> _settingsService;
     // Dictionary to map setting names to their corresponding handlers
-    private readonly Dictionary<string, Action<object?>> _settingHandlers;
+    private readonly Dictionary<string, Action<object?, object?>> _settingHandlers;
     private readonly ILocalizationService _localizationService;
 
     public ObservableCollection<PlotSeries> PlotSeries = [];
@@ -38,23 +38,20 @@ public partial class StartUpViewModel: ObservableRecipient
 
     [ObservableProperty]
     public partial bool ShowBoxPlot { get; set; }
-
+    [ObservableProperty]
+    public partial double PlotLineWidth { get; set; }
     [ObservableProperty]
     public partial bool PlotSaveEnabled { get; set; } = true;
     [ObservableProperty]
     public partial bool PlotLegendChecked { get; set; } = true;
-    [ObservableProperty]
-    public partial string PlotPalette { get; set; } = (new ScottPlot.Palettes.Nord()).Name;
     [ObservableProperty]
     public partial ScottPlot.IPalette SelectedPlotPalette { get; set; } = new ScottPlot.Palettes.Nord();
 
     [ObservableProperty]
     public partial int SelectedPlotSeriesIndex { get; set; } = -1;
 
-    [ObservableProperty]
-    public partial List<string> DerivativeMethods { get; set; } = [];
-    [ObservableProperty]
-    public partial int SelectedDerivativeIndex { get; set; } = 2;
+    public int _selectedDerivativeIndex { get; set; }
+    public int _selectedIntegrationIndex { get; set; }
 
     [ObservableProperty]
     public partial bool UpdatePlotSimpleTasksChecked { get; set; } = false;
@@ -85,15 +82,21 @@ public partial class StartUpViewModel: ObservableRecipient
         _appSettings = settings.GetValues;
         _settingsService = settings;
         // Initialize the dictionary with setting names and their corresponding handlers
-        _settingHandlers = new Dictionary<string, Action<object?>>
+        _settingHandlers = new Dictionary<string, Action<object?, object?>>
         {
-            [nameof(AppSettings.ShowBoxPlot)] = OnShowBoxPlotChanged
+            [nameof(AppSettings.ShowBoxPlot)] = OnShowBoxPlotChanged,
+            [nameof(AppSettings.SelectedPlotPalette)] = OnSelectedPlotPaletteChanged,
+            [nameof(AppSettings.PlotLineWidth)] = OnPlotLineWidthChanged,
+            [nameof(AppSettings.SelectedDerivativeIndex)] = OnSelectedDerivativeIndexChanged,
+            [nameof(AppSettings.SelectedIntegrationIndex)] = OnSelectedIntegrationIndexChanged,
         };
         _settingsService.SettingChanged -= OnSettingsChanged;
         _settingsService.SettingChanged += OnSettingsChanged;
-        SelectedDerivativeIndex = _appSettings.DefaultDerivativeMethod;
+        _selectedDerivativeIndex = _appSettings.SelectedDerivativeIndex;
+        _selectedIntegrationIndex = _appSettings.SelectedIntegrationIndex;
 
         ShowBoxPlot = _appSettings.ShowBoxPlot;
+        PlotLineWidth = _appSettings.PlotLineWidth;
 
         // Subscribe to localization service events
         _localizationService = localizationService;
@@ -174,7 +177,7 @@ public partial class StartUpViewModel: ObservableRecipient
 
             OriginalData[0].Ys = new ObservableCollection<double>(data);
             DerivativeData[1].Ys = OriginalData[0].Ys;
-            _ = OnSelectedDerivativeMethodIndexAsync(-1, SelectedDerivativeIndex);
+            _ = OnSelectedDerivativeMethodIndexAsync(-1, _selectedDerivativeIndex);
 
             (_signalStats.Average, _signalStats.Variance, _signalStats.Maximum, _signalStats.Minimum) = DescriptiveStatistics.ComputeAverage(data.ToArray());
 
@@ -196,15 +199,15 @@ public partial class StartUpViewModel: ObservableRecipient
         }
     }
 
-    partial void OnSelectedDerivativeIndexChanged(int oldValue, int newValue)
-    {
-        bool derivative = true;
+    //partial void OnSelectedDerivativeIndexChanged(int oldValue, int newValue)
+    //{
+    //    bool derivative = true;
 
-        if (derivative)
-        {
-            _ = OnSelectedDerivativeMethodIndexAsync(oldValue, newValue);
-        }
-    }
+    //    if (derivative)
+    //    {
+    //        _ = OnSelectedDerivativeMethodIndexAsync(oldValue, newValue);
+    //    }
+    //}
 
     private async Task OnSelectedDerivativeMethodIndexAsync(int oldValue, int newValue)
     {
@@ -213,6 +216,8 @@ public partial class StartUpViewModel: ObservableRecipient
         {
             method = (DerivativeMethod)newValue;
         }
+
+        if (DocumentDto is null) return;
 
         _signalStats.Derivative = await Task.Run(() => Derivative.Derivate(DocumentDto.SeriesData[SelectedPlotSeriesIndex].ToArray(),
             method: method,
@@ -223,12 +228,12 @@ public partial class StartUpViewModel: ObservableRecipient
         DerivativeData[0].Ys = new ObservableCollection<double>(_signalStats.Derivative);
     }
 
-    partial void OnPlotPaletteChanged(string oldValue, string newValue)
-    {
-        var selectedPalette = ScottPlot.Palette.GetPalettes().Cast<ScottPlot.IPalette>().Where(x => x.Name == PlotPalette).First();
-        if(selectedPalette is not null)
-        {
-            SelectedPlotPalette = selectedPalette;
-        }
-    }
+    //partial void OnPlotPaletteChanged(string oldValue, string newValue)
+    //{
+    //    var selectedPalette = ScottPlot.Palette.GetPalettes().Cast<ScottPlot.IPalette>().Where(x => x.Name == PlotPalette).First();
+    //    if(selectedPalette is not null)
+    //    {
+    //        SelectedPlotPalette = selectedPalette;
+    //    }
+    //}
 }

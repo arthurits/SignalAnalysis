@@ -123,24 +123,6 @@
                                                   Width="120"/>
                                         </StackPanel>
                                     </AppBarElementContainer>
-                                    <AppBarSeparator/>
-                                    <AppBarElementContainer VerticalAlignment="Center">
-                                        <StackPanel x:Name="plotPalettePanel"
-                                                    Orientation="Horizontal"
-                                                    Margin="8,0,0,0">
-                                            <Image Source="/Assets/ColorPaletteIcon.svg"
-                                                   ToolTipService.ToolTip="{x:Bind ViewModel.StrButtonPlotPaletteToolTip}"
-                                                   Margin="0,0,8,0"
-                                                   Width="16"
-                                                   Height="16"/>
-                                            <ComboBox x:Name="plotPaletteCombo"
-                                                      AutomationProperties.Name="Plot palette"
-                                                      ToolTipService.ToolTip="{x:Bind ViewModel.StrButtonPlotPaletteToolTip}"
-                                                      ItemsSource="{x:Bind PlotPalettes}"
-                                                      SelectedValue="{x:Bind ViewModel.PlotPalette, Mode=TwoWay}"
-                                                      Width="170"/>
-                                        </StackPanel>
-                                    </AppBarElementContainer>
                                 </CommandBar.PrimaryCommands>
                             </CommandBar>
                         </Border>
@@ -155,7 +137,8 @@
                                                           PlotTitle="{x:Bind ViewModel.StrOriginalPlotTitle}"
                                                           XAxisTitle="{x:Bind ViewModel.StrOriginalXAxisTitle}"
                                                           YAxisTitle="{x:Bind ViewModel.StrOriginalYAxisTitle}"
-                                                          PlotPalette="{x:Bind ViewModel.SelectedPlotPalette}">
+                                                          PlotPalette="{x:Bind ViewModel.SelectedPlotPalette}"
+                                                          PlotLineWidth="{x:Bind ViewModel.PlotLineWidth}">
                                 </controls:ScatterPlotView>
                                 <controls:BoxPlotView x:Name="BoxPlot"
                                                       Grid.Column="1"
@@ -163,7 +146,8 @@
                                                       PlotTitle="{x:Bind ViewModel.StrBoxPlotTitle}"
                                                       XAxisTitle="{x:Bind ViewModel.StrBoxPlotXAxisTitle}"
                                                       YAxisTitle="{x:Bind ViewModel.StrBoxPlotYAxisTitle}"
-                                                      Visibility="{x:Bind ViewModel.ShowBoxPlot, Mode=OneWay}">
+                                                      Visibility="{x:Bind ViewModel.ShowBoxPlot, Mode=OneWay}"
+                                                      PlotPalette="{x:Bind ViewModel.SelectedPlotPalette}">
                                 </controls:BoxPlotView>
                             </Grid>
                         </Border>
@@ -198,24 +182,6 @@
                                                   LabelPosition="Default"
                                                   Click="SavePlot_Click"
                                                   Foreground="MidnightBlue" />
-                                    <AppBarSeparator/>
-                                    <AppBarElementContainer VerticalAlignment="Center">
-                                        <StackPanel x:Name="plotDerivativePanel"
-                                                    Orientation="Horizontal"
-                                                    Margin="8,0,0,0">
-                                            <Image Source="/Assets/ColorPaletteIcon.svg"
-                                                   ToolTipService.ToolTip="{x:Bind ViewModel.StrButtonPlotPaletteToolTip}"
-                                                   Margin="0,0,8,0"
-                                                   Width="16"
-                                                   Height="16"/>
-                                            <ComboBox x:Name="plotDerivativeCombo"
-                                                      AutomationProperties.Name="Derivative method"
-                                                      ToolTipService.ToolTip="{x:Bind ViewModel.StrButtonPlotPaletteToolTip}"
-                                                      ItemsSource="{x:Bind ViewModel.DerivativeMethods}"
-                                                      SelectedIndex="{x:Bind ViewModel.SelectedDerivativeIndex, Mode=TwoWay}"
-                                                      Width="220"/>
-                                        </StackPanel>
-                                    </AppBarElementContainer>
                                 </CommandBar.PrimaryCommands>
                             </CommandBar>
                         </Border>
@@ -230,7 +196,8 @@
                                 XAxisTitle="{x:Bind ViewModel.StrDerivativeXAxisTitle}"
                                 YAxisTitle="{x:Bind ViewModel.StrDerivativeYAxisTitle}"
                                 YAxisSecondaryTitle="{x:Bind ViewModel.StrDerivativeYAxisSecondaryTitle}"
-                                PlotPalette="{x:Bind ViewModel.SelectedPlotPalette}">
+                                PlotPalette="{x:Bind ViewModel.SelectedPlotPalette}"
+                                PlotLineWidth="{x:Bind ViewModel.PlotLineWidth}">
                             </controls:ScatterPlotView>
                         </Border>
                     </StackPanel>
@@ -264,24 +231,6 @@
                                                   LabelPosition="Default"
                                                   Click="SavePlot_Click"
                                                   Foreground="MidnightBlue" />
-                                    <AppBarSeparator/>
-                                    <AppBarElementContainer VerticalAlignment="Center">
-                                        <StackPanel x:Name="plotFractalPanel"
-                                                    Orientation="Horizontal"
-                                                    Margin="8,0,0,0">
-                                            <Image Source="/Assets/ColorPaletteIcon.svg"
-                                                   ToolTipService.ToolTip="{x:Bind ViewModel.StrButtonPlotPaletteToolTip}"
-                                                   Margin="0,0,8,0"
-                                                   Width="16"
-                                                   Height="16"/>
-                                            <ComboBox x:Name="plotFractalCombo"
-                                                      AutomationProperties.Name="Fractal method"
-                                                      ToolTipService.ToolTip="{x:Bind ViewModel.StrButtonPlotPaletteToolTip}"
-                                                      ItemsSource="{x:Bind ViewModel.DerivativeMethods}"
-                                                      SelectedIndex="{x:Bind ViewModel.SelectedDerivativeIndex, Mode=TwoWay}"
-                                                      Width="220"/>
-                                        </StackPanel>
-                                    </AppBarElementContainer>
                                 </CommandBar.PrimaryCommands>
                             </CommandBar>
                         </Border>
@@ -339,24 +288,6 @@
                                                   LabelPosition="Default"
                                                   Click="SavePlot_Click"
                                                   Foreground="MidnightBlue" />
-                                    <AppBarSeparator/>
-                                    <AppBarElementContainer VerticalAlignment="Center">
-                                        <StackPanel x:Name="plotFourierPanel"
-                                                    Orientation="Horizontal"
-                                                    Margin="8,0,0,0">
-                                            <Image Source="/Assets/ColorPaletteIcon.svg"
-                                                       ToolTipService.ToolTip="{x:Bind ViewModel.StrButtonPlotPaletteToolTip}"
-                                                       Margin="0,0,8,0"
-                                                       Width="16"
-                                                       Height="16"/>
-                                            <ComboBox x:Name="plotFourierCombo"
-                                                      AutomationProperties.Name="Fourier method"
-                                                      ToolTipService.ToolTip="{x:Bind ViewModel.StrButtonPlotPaletteToolTip}"
-                                                      ItemsSource="{x:Bind ViewModel.DerivativeMethods}"
-                                                      SelectedIndex="{x:Bind ViewModel.SelectedDerivativeIndex, Mode=TwoWay}"
-                                                      Width="220"/>
-                                        </StackPanel>
-                                    </AppBarElementContainer>
                                 </CommandBar.PrimaryCommands>
                             </CommandBar>
                         </Border>
@@ -371,7 +302,8 @@
                                                         PlotTitle="{x:Bind ViewModel.StrFourierPlotTitle}"
                                                         XAxisTitle="{x:Bind ViewModel.StrFourierXAxisTitle}"
                                                         YAxisTitle="{x:Bind ViewModel.StrFourierYAxisTitle}"
-                                                        PlotPalette="{x:Bind ViewModel.SelectedPlotPalette}">
+                                                        PlotPalette="{x:Bind ViewModel.SelectedPlotPalette}"
+                                                          PlotLineWidth="{x:Bind ViewModel.PlotLineWidth}">
                                 </controls:ScatterPlotView>
                                 <controls:ScatterPlotView x:Name="plotWindowView"
                                                           Grid.Column="1"
@@ -379,7 +311,8 @@
                                                             PlotTitle="{x:Bind ViewModel.StrWindowPlotTitle}"
                                                             XAxisTitle="{x:Bind ViewModel.StrWindowXAxisTitle}"
                                                             YAxisTitle="{x:Bind ViewModel.StrWindowYAxisTitle}"
-                                                            PlotPalette="{x:Bind ViewModel.SelectedPlotPalette}">
+                                                            PlotPalette="{x:Bind ViewModel.SelectedPlotPalette}"
+                                                            PlotLineWidth="{x:Bind ViewModel.PlotLineWidth}">
                                 </controls:ScatterPlotView>
                                 <controls:ScatterPlotView x:Name="plotWindowedView"
                                                           Grid.Column="2"
@@ -387,7 +320,8 @@
                                                             PlotTitle="{x:Bind ViewModel.StrWindowedPlotTitle}"
                                                             XAxisTitle="{x:Bind ViewModel.StrWindowedXAxisTitle}"
                                                             YAxisTitle="{x:Bind ViewModel.StrWindowedYAxisTitle}"
-                                                            PlotPalette="{x:Bind ViewModel.SelectedPlotPalette}">
+                                                            PlotPalette="{x:Bind ViewModel.SelectedPlotPalette}"
+                                                            PlotLineWidth="{x:Bind ViewModel.PlotLineWidth}">
                                 </controls:ScatterPlotView>
                             </Grid>
                         </Border>

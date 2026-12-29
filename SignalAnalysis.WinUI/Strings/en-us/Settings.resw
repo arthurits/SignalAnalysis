@@ -75,25 +75,25 @@
   <data name="StrComputeFractalDimensionHeader" xml:space="preserve">
     <value>Fractal dimension</value>
   </data>
-  <data name="StrComputeIntegralDescription" xml:space="preserve">
+  <data name="StrComputeIntegrationDescription" xml:space="preserve">
     <value>Compute numerical integral</value>
   </data>
-  <data name="StrComputeIntegralHeader" xml:space="preserve">
+  <data name="StrComputeIntegrationHeader" xml:space="preserve">
     <value>Integration</value>
   </data>
   <data name="StrDeactivate" xml:space="preserve">
     <value>Deactivate</value>
   </data>
-  <data name="StrDefaultDerivativeAlgorithmDescription" xml:space="preserve">
+  <data name="StrComputeDerivativeAlgorithmDescription" xml:space="preserve">
     <value>Derivative algorithm</value>
   </data>
-  <data name="StrDefaultDerivativeAlgorithmHeader" xml:space="preserve">
+  <data name="StrComputeDerivativeAlgorithmHeader" xml:space="preserve">
     <value>Derivative algorithm</value>
   </data>
-  <data name="StrDefaultIntegralAlgorithmDescription" xml:space="preserve">
+  <data name="StrComputeIntegrationAlgorithmDescription" xml:space="preserve">
     <value>Integration algorithm</value>
   </data>
-  <data name="StrDefaultIntegralAlgorithmHeader" xml:space="preserve">
+  <data name="StrComputeIntegrationAlgorithmHeader" xml:space="preserve">
     <value>Integration algorithm</value>
   </data>
   <data name="StrEntropyDimensionDescription" xml:space="preserve">
@@ -122,6 +122,12 @@
   </data>
   <data name="StrNumericalAlgorithms" xml:space="preserve">
     <value>Numerical algorithms</value>
+  </data>
+  <data name="StrPlotLegendDescription" xml:space="preserve">
+    <value>Show plot legend</value>
+  </data>
+  <data name="StrPlotLegendHeader" xml:space="preserve">
+    <value>Legend</value>
   </data>
   <data name="StrPlotLineWidthDescription" xml:space="preserve">
     <value>Sets the plots' line width</value>
