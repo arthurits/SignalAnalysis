@@ -156,7 +156,7 @@ public partial class AppSettings : ObservableObject
 
     [ObservableProperty]
     [JsonPropertyName("Plot line width")]
-    public partial double PlotLineWidth { get; set; } = 1.0;
+    public partial int PlotLineWidth { get; set; } = 2;
     [ObservableProperty]
     [JsonPropertyName("Plot palette")]
     public partial string SelectedPlotPalette { get; set; } = (new ScottPlot.Palettes.Nord()).Name;

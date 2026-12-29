@@ -71,7 +71,7 @@ public partial class SettingsViewModel : ObservableRecipient
     [ObservableProperty]
     public partial double EntropyDimension { get; set; }
     [ObservableProperty]
-    public partial double PlotLineWidth { get; set; }
+    public partial int PlotLineWidth { get; set; }
     [ObservableProperty]
     public partial string SelectedPlotPalette { get; set; }
     [ObservableProperty]

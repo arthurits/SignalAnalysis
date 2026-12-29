@@ -38,7 +38,8 @@ public partial class StartUpViewModel: ObservableRecipient
 
     [ObservableProperty]
     public partial bool ShowBoxPlot { get; set; }
-
+    [ObservableProperty]
+    public partial int PlotLineWidth { get; set; }
     [ObservableProperty]
     public partial bool PlotSaveEnabled { get; set; } = true;
     [ObservableProperty]
@@ -86,13 +87,15 @@ public partial class StartUpViewModel: ObservableRecipient
         _settingHandlers = new Dictionary<string, Action<object?, object?>>
         {
             [nameof(AppSettings.ShowBoxPlot)] = OnShowBoxPlotChanged,
-            [nameof(AppSettings.SelectedPlotPalette)] = OnSelectedPlotPaletteChanged
+            [nameof(AppSettings.SelectedPlotPalette)] = OnSelectedPlotPaletteChanged,
+            [nameof(AppSettings.PlotLineWidth)] = OnPlotLineWidthChanged
         };
         _settingsService.SettingChanged -= OnSettingsChanged;
         _settingsService.SettingChanged += OnSettingsChanged;
         SelectedDerivativeIndex = _appSettings.DefaultDerivativeMethod;
 
         ShowBoxPlot = _appSettings.ShowBoxPlot;
+        PlotLineWidth = _appSettings.PlotLineWidth;
 
         // Subscribe to localization service events
         _localizationService = localizationService;

@@ -34,4 +34,13 @@ public partial class StartUpViewModel : ObservableRecipient
             }
         }
     }
+
+    private void OnPlotLineWidthChanged(object? newValue, object? oldValue)
+    {
+        if (newValue is int lineWidth)
+        {
+            // Assuming you have a property for PlotLineWidth in your ViewModel
+            PlotLineWidth = lineWidth;
+        }
+    }
 }

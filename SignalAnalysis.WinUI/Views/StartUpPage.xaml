@@ -137,7 +137,8 @@
                                                           PlotTitle="{x:Bind ViewModel.StrOriginalPlotTitle}"
                                                           XAxisTitle="{x:Bind ViewModel.StrOriginalXAxisTitle}"
                                                           YAxisTitle="{x:Bind ViewModel.StrOriginalYAxisTitle}"
-                                                          PlotPalette="{x:Bind ViewModel.SelectedPlotPalette}">
+                                                          PlotPalette="{x:Bind ViewModel.SelectedPlotPalette}"
+                                                          LineWidth="{x:Bind ViewModel.PlotLineWidth}">
                                 </controls:ScatterPlotView>
                                 <controls:BoxPlotView x:Name="BoxPlot"
                                                       Grid.Column="1"
@@ -213,7 +214,8 @@
                                 XAxisTitle="{x:Bind ViewModel.StrDerivativeXAxisTitle}"
                                 YAxisTitle="{x:Bind ViewModel.StrDerivativeYAxisTitle}"
                                 YAxisSecondaryTitle="{x:Bind ViewModel.StrDerivativeYAxisSecondaryTitle}"
-                                PlotPalette="{x:Bind ViewModel.SelectedPlotPalette}">
+                                PlotPalette="{x:Bind ViewModel.SelectedPlotPalette}"
+                                LineWidth="{x:Bind ViewModel.PlotLineWidth}">
                             </controls:ScatterPlotView>
                         </Border>
                     </StackPanel>
