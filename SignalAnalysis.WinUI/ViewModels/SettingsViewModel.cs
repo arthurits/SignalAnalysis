@@ -59,7 +59,11 @@ public partial class SettingsViewModel : ObservableRecipient
     [ObservableProperty]
     public partial bool ComputeDerivative { get; set; }
     [ObservableProperty]
+    public partial int SelectedDerivativeIndex { get; set; }
+    [ObservableProperty]
     public partial bool ComputeIntegral { get; set; }
+    [ObservableProperty]
+    public partial int SelectedIntegrationIndex { get; set; }
     [ObservableProperty]
     public partial bool ComputeFractalDimension { get; set; }
     [ObservableProperty]

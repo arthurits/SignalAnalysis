@@ -75,25 +75,25 @@
   <data name="StrComputeFractalDimensionHeader" xml:space="preserve">
     <value>Dimensión fractal</value>
   </data>
-  <data name="StrComputeIntegralDescription" xml:space="preserve">
+  <data name="StrComputeIntegrationDescription" xml:space="preserve">
     <value>Calcular la integral numérica</value>
   </data>
-  <data name="StrComputeIntegralHeader" xml:space="preserve">
+  <data name="StrComputeIntegrationHeader" xml:space="preserve">
     <value>Integral</value>
   </data>
   <data name="StrDeactivate" xml:space="preserve">
     <value>Desactivado</value>
   </data>
-  <data name="StrDefaultDerivativeAlgorithmDescription" xml:space="preserve">
+  <data name="StrComputeDerivativeAlgorithmDescription" xml:space="preserve">
     <value>Algoritmo de deriación</value>
   </data>
-  <data name="StrDefaultDerivativeAlgorithmHeader" xml:space="preserve">
+  <data name="StrComputeDerivativeAlgorithmHeader" xml:space="preserve">
     <value>Algoritmo</value>
   </data>
-  <data name="StrDefaultIntegralAlgorithmDescription" xml:space="preserve">
+  <data name="StrComputeIntegrationAlgorithmDescription" xml:space="preserve">
     <value>Algoritmo de integración</value>
   </data>
-  <data name="StrDefaultIntegralAlgorithmHeader" xml:space="preserve">
+  <data name="StrComputeIntegrationAlgorithmHeader" xml:space="preserve">
     <value>Algoritmo</value>
   </data>
   <data name="StrEntropyDimensionDescription" xml:space="preserve">

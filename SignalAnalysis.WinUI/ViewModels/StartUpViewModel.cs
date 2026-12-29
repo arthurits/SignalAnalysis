@@ -53,7 +53,7 @@ public partial class StartUpViewModel: ObservableRecipient
     [ObservableProperty]
     public partial List<string> DerivativeMethods { get; set; } = [];
     [ObservableProperty]
-    public partial int SelectedDerivativeIndex { get; set; } = 2;
+    public partial int SelectedDerivativeIndex { get; set; }
 
     [ObservableProperty]
     public partial bool UpdatePlotSimpleTasksChecked { get; set; } = false;
@@ -92,7 +92,7 @@ public partial class StartUpViewModel: ObservableRecipient
         };
         _settingsService.SettingChanged -= OnSettingsChanged;
         _settingsService.SettingChanged += OnSettingsChanged;
-        SelectedDerivativeIndex = _appSettings.DefaultDerivativeMethod;
+        SelectedDerivativeIndex = _appSettings.SelectedDerivativeIndex;
 
         ShowBoxPlot = _appSettings.ShowBoxPlot;
         PlotLineWidth = _appSettings.PlotLineWidth;

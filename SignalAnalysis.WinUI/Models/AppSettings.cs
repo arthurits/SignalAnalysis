@@ -123,7 +123,7 @@ public partial class AppSettings : ObservableObject
 
     [ObservableProperty]
     [JsonPropertyName("Default derivative method")]
-    public partial int DefaultDerivativeMethod { get; set; } = 2;
+    public partial int SelectedDerivativeIndex { get; set; } = 2;
 
     [ObservableProperty]
     [JsonPropertyName("Compute integration")]
@@ -131,7 +131,7 @@ public partial class AppSettings : ObservableObject
 
     [ObservableProperty]
     [JsonPropertyName("Default integration method")]
-    public partial int DefaultIntegrationMethod { get; set; } = 2;
+    public partial int SelectedIntegrationIndex { get; set; } = 3;
 
     [ObservableProperty]
     [JsonPropertyName("Compute fractal dimension")]

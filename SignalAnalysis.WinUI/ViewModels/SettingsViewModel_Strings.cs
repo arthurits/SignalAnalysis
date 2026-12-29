@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using SignalAnalysis.Enumerations;
 using SignalAnalysis.Helpers;
 using SignalAnalysis.Models;
 
@@ -48,17 +49,21 @@ public partial class SettingsViewModel : ObservableRecipient
     [ObservableProperty]
     public partial string StrComputeDerivativeDescription { get; set; } = string.Empty;
     [ObservableProperty]
-    public partial string StrDefaultDerivativeAlgorithmHeader { get; set; } = string.Empty;
+    public partial string StrComputeDerivativeAlgorithmHeader { get; set; } = string.Empty;
     [ObservableProperty]
-    public partial string StrDefaultDerivativeAlgorithmDescription { get; set; } = string.Empty;
+    public partial string StrComputeDerivativeAlgorithmDescription { get; set; } = string.Empty;
     [ObservableProperty]
-    public partial string StrComputeIntegralHeader { get; set; } = string.Empty;
+    public partial List<string> StrDifferentiationAlgorithms { get; set; } = [];
     [ObservableProperty]
-    public partial string StrComputeIntegralDescription { get; set; } = string.Empty;
+    public partial string StrComputeIntegrationHeader { get; set; } = string.Empty;
     [ObservableProperty]
-    public partial string StrDefaultIntegralAlgorithmHeader { get; set; } = string.Empty;
+    public partial string StrComputeIntegrationDescription { get; set; } = string.Empty;
     [ObservableProperty]
-    public partial string StrDefaultIntegralAlgorithmDescription { get; set; } = string.Empty;
+    public partial string StrComputeIntegrationAlgorithmHeader { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string StrComputeIntegrationAlgorithmDescription { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial List<string> StrIntegrationAlgorithms { get; set; } = [];
     [ObservableProperty]
     public partial string StrComputeFractalDimensionHeader { get; set; } = string.Empty;
     [ObservableProperty]
@@ -159,12 +164,14 @@ public partial class SettingsViewModel : ObservableRecipient
         StrShowBoxPlotDescription = "StrShowBoxPlotDescription".GetLocalized("Settings");
         StrComputeDerivativeHeader = "StrComputeDerivativeHeader".GetLocalized("Settings");
         StrComputeDerivativeDescription = "StrComputeDerivativeDescription".GetLocalized("Settings");
-        StrDefaultDerivativeAlgorithmHeader = "StrDefaultDerivativeAlgorithmHeader".GetLocalized("Settings");
-        StrDefaultDerivativeAlgorithmDescription = "StrDefaultDerivativeAlgorithmDescription".GetLocalized("Settings");
-        StrComputeIntegralHeader = "StrComputeIntegralHeader".GetLocalized("Settings");
-        StrComputeIntegralDescription = "StrComputeIntegralDescription".GetLocalized("Settings");
-        StrDefaultIntegralAlgorithmHeader = "StrDefaultIntegralAlgorithmHeader".GetLocalized("Settings");
-        StrDefaultIntegralAlgorithmDescription = "StrDefaultIntegralAlgorithmDescription".GetLocalized("Settings");
+        StrComputeDerivativeAlgorithmHeader = "StrComputeDerivativeAlgorithmHeader".GetLocalized("Settings");
+        StrComputeDerivativeAlgorithmDescription = "StrComputeDerivativeAlgorithmDescription".GetLocalized("Settings");
+        StrDifferentiationAlgorithms = [.. "StrDifferentiationAlgorithms".GetLocalized("Numerical").Split(", ")];
+        StrComputeIntegrationHeader = "StrComputeIntegrationHeader".GetLocalized("Settings");
+        StrComputeIntegrationDescription = "StrComputeIntegrationDescription".GetLocalized("Settings");
+        StrComputeIntegrationAlgorithmHeader = "StrComputeIntegrationAlgorithmHeader".GetLocalized("Settings");
+        StrComputeIntegrationAlgorithmDescription = "StrComputeIntegrationAlgorithmDescription".GetLocalized("Settings");
+        StrIntegrationAlgorithms = [.. "StrIntegrationAlgorithms".GetLocalized("Numerical").Split(", ")];
         StrComputeFractalDimensionHeader = "StrComputeFractalDimensionHeader".GetLocalized("Settings");
         StrComputeFractalDimensionDescription = "StrComputeFractalDimensionDescription".GetLocalized("Settings");
         StrComputeFourierTransformHeader = "StrComputeFourierTransformHeader".GetLocalized("Settings");

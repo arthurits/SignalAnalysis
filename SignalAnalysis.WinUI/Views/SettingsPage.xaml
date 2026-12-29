@@ -86,23 +86,52 @@
                 <controls:SettingsCard x:Name="showBoxPlot"
                         Description="{x:Bind ViewModel.StrShowBoxPlotDescription}"
                         Header="{x:Bind ViewModel.StrShowBoxPlotHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
+                                       IsEnabled="{x:Bind ViewModel.ComputeDescriptiveStatistics, Mode=OneWay}">
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ShowBoxPlot, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                 </controls:SettingsCard>
 
-                <controls:SettingsCard x:Name="computeDerivative"
+                <controls:SettingsExpander x:Name="computeDerivative"
                         Description="{x:Bind ViewModel.StrComputeDerivativeDescription}"
                         Header="{x:Bind ViewModel.StrComputeDerivativeHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
+                                           IsExpanded="True">
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeDerivative, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
-                </controls:SettingsCard>
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard x:Name="computeDerivativeAlgorithm"
+                        Description="{x:Bind ViewModel.StrComputeDerivativeAlgorithmDescription}"
+                        Header="{x:Bind ViewModel.StrComputeDerivativeAlgorithmHeader}"
+                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
+                                           IsEnabled="{x:Bind ViewModel.ComputeDerivative, Mode=OneWay}">
+                            <ComboBox x:Name="plotDerivativeCombo"
+                              AutomationProperties.Name="Derivative method"
+                              ItemsSource="{x:Bind ViewModel.StrDifferentiationAlgorithms}"
+                              SelectedIndex="{x:Bind ViewModel.SelectedDerivativeIndex, Mode=TwoWay}"
+                              Width="220"/>
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
 
-                <controls:SettingsCard x:Name="computeIntegral"
-                        Description="{x:Bind ViewModel.StrComputeIntegralDescription}"
-                        Header="{x:Bind ViewModel.StrComputeIntegralHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                <controls:SettingsExpander x:Name="computeIntegration"
+                        Description="{x:Bind ViewModel.StrComputeIntegrationDescription}"
+                        Header="{x:Bind ViewModel.StrComputeIntegrationHeader}"
+                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
+                                           IsExpanded="True">
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeIntegral, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
-                </controls:SettingsCard>
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard x:Name="computeIntegrationAlgorithm"
+                            Description="{x:Bind ViewModel.StrComputeIntegrationAlgorithmDescription}"
+                            Header="{x:Bind ViewModel.StrComputeIntegrationAlgorithmHeader}"
+                            HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
+                            IsEnabled="{x:Bind ViewModel.ComputeIntegral, Mode=OneWay}">
+                            <ComboBox x:Name="plotIntegrationCombo"
+                                  AutomationProperties.Name="Integration method"
+                                  ItemsSource="{x:Bind ViewModel.StrIntegrationAlgorithms}"
+                                  SelectedIndex="{x:Bind ViewModel.SelectedIntegrationIndex, Mode=TwoWay}"
+                                  Width="220"/>
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
 
                 <controls:SettingsCard x:Name="computeFractalDimension"
                         Description="{x:Bind ViewModel.StrComputeFractalDimensionDescription}"
@@ -121,19 +150,22 @@
                 <controls:SettingsExpander x:Name="computeEntropy"
                         Description="{x:Bind ViewModel.StrComputeEntropyDescription}"
                         Header="{x:Bind ViewModel.StrComputeEntropyHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
+                                           IsExpanded="True">
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeEntropy, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                     <controls:SettingsExpander.Items>
                         <controls:SettingsCard x:Name="cardEntropyThreshold"
                             Header="{x:Bind ViewModel.StrEntropyThresholdHeader}"
                             HeaderIcon="{ui:FontIcon Glyph=&#xEDA8;}"
-                            Description="{x:Bind ViewModel.StrEntropyThresholdDescription}">
+                            Description="{x:Bind ViewModel.StrEntropyThresholdDescription}"
+                                               IsEnabled="{x:Bind ViewModel.ComputeEntropy, Mode=OneWay}">
                             <Slider Minimum="0" Maximum="10" Value="{x:Bind ViewModel.EntropyThreshold, Mode=TwoWay}" />
                         </controls:SettingsCard>
                         <controls:SettingsCard x:Name="cardEntropyDimension"
                             Header="{x:Bind ViewModel.StrEntropyDimensionHeader}"
                             HeaderIcon="{ui:FontIcon Glyph=&#xEDA8;}"
-                            Description="{x:Bind ViewModel.StrEntropyDimensionDescription}">
+                            Description="{x:Bind ViewModel.StrEntropyDimensionDescription}"
+                                               IsEnabled="{x:Bind ViewModel.ComputeEntropy, Mode=OneWay}">
                             <Slider Minimum="0" Maximum="10" Value="{x:Bind ViewModel.EntropyDimension, Mode=TwoWay}" />
                         </controls:SettingsCard>
                     </controls:SettingsExpander.Items>
