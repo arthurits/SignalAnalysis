@@ -11,11 +11,11 @@ public partial class StartUpViewModel : ObservableRecipient
         if (e.PropertyName is not null &&
             _settingHandlers.TryGetValue(e.PropertyName, out var handler))
         {
-            handler(e.NewValue);
+            handler(e.NewValue, e.OldValue);
         }
     }
 
-    private void OnShowBoxPlotChanged(object? newValue)
+    private void OnShowBoxPlotChanged(object? newValue, object? oldValue)
     {
         if (newValue is bool showBoxPlot)
         {
@@ -23,7 +23,7 @@ public partial class StartUpViewModel : ObservableRecipient
         }
     }
 
-    private void OnSelectedPlotPaletteChanged(object? newValue)
+    private void OnSelectedPlotPaletteChanged(object? newValue, object? oldValue)
     {
         if (newValue is string paletteName)
         {
