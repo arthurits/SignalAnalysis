@@ -65,6 +65,12 @@ public partial class SettingsViewModel : ObservableRecipient
     public partial double EntropyThreshold { get; set; }
     [ObservableProperty]
     public partial double EntropyDimension { get; set; }
+    [ObservableProperty]
+    public partial double PlotLineWidth { get; set; }
+    [ObservableProperty]
+    public partial string PlotPalette { get; set; }
+    [ObservableProperty]
+    public partial bool PlotLegend { get; set; }
 
 
     [ObservableProperty]

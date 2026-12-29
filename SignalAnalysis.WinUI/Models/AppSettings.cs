@@ -154,6 +154,17 @@ public partial class AppSettings : ObservableObject
     public partial double EntropyDimension { get; set; } = 2.0;
 
 
+    [ObservableProperty]
+    [JsonPropertyName("Plot line width")]
+    public partial double PlotLineWidth { get; set; } = 1.0;
+    [ObservableProperty]
+    [JsonPropertyName("Plot palette")]
+    public partial string PlotPalette { get; set; } = "Default";
+    [ObservableProperty]
+    [JsonPropertyName("Plot legend")]
+    public partial bool PlotLegend { get; set; } = true;
+
+
     [JsonIgnore]
     public string? AppPath { get; set; } = Path.GetDirectoryName(Environment.ProcessPath);
     [JsonIgnore]
