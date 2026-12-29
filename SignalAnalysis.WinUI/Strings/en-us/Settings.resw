@@ -45,6 +45,12 @@
   <data name="StrAppSettings" xml:space="preserve">
     <value>App settings</value>
   </data>
+  <data name="StrComputeDerivativeAlgorithmDescription" xml:space="preserve">
+    <value>Derivative algorithm</value>
+  </data>
+  <data name="StrComputeDerivativeAlgorithmHeader" xml:space="preserve">
+    <value>Derivative algorithm</value>
+  </data>
   <data name="StrComputeDerivativeDescription" xml:space="preserve">
     <value>Compute numerical derivative</value>
   </data>
@@ -75,6 +81,12 @@
   <data name="StrComputeFractalDimensionHeader" xml:space="preserve">
     <value>Fractal dimension</value>
   </data>
+  <data name="StrComputeIntegrationAlgorithmDescription" xml:space="preserve">
+    <value>Integration algorithm</value>
+  </data>
+  <data name="StrComputeIntegrationAlgorithmHeader" xml:space="preserve">
+    <value>Integration algorithm</value>
+  </data>
   <data name="StrComputeIntegrationDescription" xml:space="preserve">
     <value>Compute numerical integral</value>
   </data>
@@ -83,18 +95,6 @@
   </data>
   <data name="StrDeactivate" xml:space="preserve">
     <value>Deactivate</value>
-  </data>
-  <data name="StrComputeDerivativeAlgorithmDescription" xml:space="preserve">
-    <value>Derivative algorithm</value>
-  </data>
-  <data name="StrComputeDerivativeAlgorithmHeader" xml:space="preserve">
-    <value>Derivative algorithm</value>
-  </data>
-  <data name="StrComputeIntegrationAlgorithmDescription" xml:space="preserve">
-    <value>Integration algorithm</value>
-  </data>
-  <data name="StrComputeIntegrationAlgorithmHeader" xml:space="preserve">
-    <value>Integration algorithm</value>
   </data>
   <data name="StrEntropyDimensionDescription" xml:space="preserve">
     <value>Entropy dimension (m)</value>
