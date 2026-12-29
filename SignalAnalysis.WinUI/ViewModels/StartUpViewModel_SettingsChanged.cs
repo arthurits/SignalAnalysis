@@ -42,4 +42,21 @@ public partial class StartUpViewModel : ObservableRecipient
             PlotLineWidth = lineWidth;
         }
     }
+
+    private void OnSelectedDerivativeIndexChanged(object? newValue, object? oldValue)
+    {
+        if (newValue is int derivativeIndex)
+        {
+            _selectedDerivativeIndex = derivativeIndex;
+            _ = OnSelectedDerivativeMethodIndexAsync(0, derivativeIndex);
+        }
+    }
+
+    private void OnSelectedIntegrationIndexChanged(object? newValue, object? oldValue)
+    {
+        if (newValue is int integrationIndex)
+        {
+            _selectedIntegrationIndex = integrationIndex;
+        }
+    }
 }

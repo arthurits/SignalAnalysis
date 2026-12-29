@@ -145,9 +145,5 @@ public partial class StartUpViewModel : ObservableRecipient
         StrButtonResultsSaveToolTip = "StrButtonResultsSaveToolTip".GetLocalized("SignalAnalysis");
         StrButtonResultsFontSizeToolTip = "StrButtonResultsFontSizeToolTip".GetLocalized("SignalAnalysis");
         StrButtonResultsFontFamilyToolTip = "StrButtonResultsFontFamilyToolTip".GetLocalized("SignalAnalysis");
-
-        // Derivative algorithms
-        DerivativeMethods = [.. "StrDifferentiationAlgorithms".GetLocalized("Numerical").Split(',')];
-
     }
 }

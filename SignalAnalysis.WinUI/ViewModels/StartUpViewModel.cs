@@ -50,10 +50,8 @@ public partial class StartUpViewModel: ObservableRecipient
     [ObservableProperty]
     public partial int SelectedPlotSeriesIndex { get; set; } = -1;
 
-    [ObservableProperty]
-    public partial List<string> DerivativeMethods { get; set; } = [];
-    [ObservableProperty]
-    public partial int SelectedDerivativeIndex { get; set; }
+    public int _selectedDerivativeIndex { get; set; }
+    public int _selectedIntegrationIndex { get; set; }
 
     [ObservableProperty]
     public partial bool UpdatePlotSimpleTasksChecked { get; set; } = false;
@@ -88,11 +86,14 @@ public partial class StartUpViewModel: ObservableRecipient
         {
             [nameof(AppSettings.ShowBoxPlot)] = OnShowBoxPlotChanged,
             [nameof(AppSettings.SelectedPlotPalette)] = OnSelectedPlotPaletteChanged,
-            [nameof(AppSettings.PlotLineWidth)] = OnPlotLineWidthChanged
+            [nameof(AppSettings.PlotLineWidth)] = OnPlotLineWidthChanged,
+            [nameof(AppSettings.SelectedDerivativeIndex)] = OnSelectedDerivativeIndexChanged,
+            [nameof(AppSettings.SelectedIntegrationIndex)] = OnSelectedIntegrationIndexChanged,
         };
         _settingsService.SettingChanged -= OnSettingsChanged;
         _settingsService.SettingChanged += OnSettingsChanged;
-        SelectedDerivativeIndex = _appSettings.SelectedDerivativeIndex;
+        _selectedDerivativeIndex = _appSettings.SelectedDerivativeIndex;
+        _selectedIntegrationIndex = _appSettings.SelectedIntegrationIndex;
 
         ShowBoxPlot = _appSettings.ShowBoxPlot;
         PlotLineWidth = _appSettings.PlotLineWidth;
@@ -176,7 +177,7 @@ public partial class StartUpViewModel: ObservableRecipient
 
             OriginalData[0].Ys = new ObservableCollection<double>(data);
             DerivativeData[1].Ys = OriginalData[0].Ys;
-            _ = OnSelectedDerivativeMethodIndexAsync(-1, SelectedDerivativeIndex);
+            _ = OnSelectedDerivativeMethodIndexAsync(-1, _selectedDerivativeIndex);
 
             (_signalStats.Average, _signalStats.Variance, _signalStats.Maximum, _signalStats.Minimum) = DescriptiveStatistics.ComputeAverage(data.ToArray());
 
@@ -198,15 +199,15 @@ public partial class StartUpViewModel: ObservableRecipient
         }
     }
 
-    partial void OnSelectedDerivativeIndexChanged(int oldValue, int newValue)
-    {
-        bool derivative = true;
+    //partial void OnSelectedDerivativeIndexChanged(int oldValue, int newValue)
+    //{
+    //    bool derivative = true;
 
-        if (derivative)
-        {
-            _ = OnSelectedDerivativeMethodIndexAsync(oldValue, newValue);
-        }
-    }
+    //    if (derivative)
+    //    {
+    //        _ = OnSelectedDerivativeMethodIndexAsync(oldValue, newValue);
+    //    }
+    //}
 
     private async Task OnSelectedDerivativeMethodIndexAsync(int oldValue, int newValue)
     {
