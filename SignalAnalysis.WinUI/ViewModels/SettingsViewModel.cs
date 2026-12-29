@@ -40,6 +40,11 @@ public partial class SettingsViewModel : ObservableRecipient
     public ObservableCollection<ComboBoxData> ColorModes { get; set; } = [];
 
     public ObservableCollection<CultureOption> AvailableLanguages { get; set; } = [];
+    
+    public ObservableCollection<ComboBoxData> DerivativeAlgorithms { get; set; } = [];
+
+    public ObservableCollection<ComboBoxData> IntegrationAlgorithms { get; set; } = [];
+
 
     [ObservableProperty]
     public partial int SelectedLanguageIndex { get; set; } = -1;
@@ -68,7 +73,9 @@ public partial class SettingsViewModel : ObservableRecipient
     [ObservableProperty]
     public partial double PlotLineWidth { get; set; }
     [ObservableProperty]
-    public partial string PlotPalette { get; set; }
+    public partial string SelectedPlotPalette { get; set; }
+    [ObservableProperty]
+    public partial List<string> PlotPalettes { get; set; } = [];
     [ObservableProperty]
     public partial bool PlotLegend { get; set; }
 
@@ -117,6 +124,10 @@ public partial class SettingsViewModel : ObservableRecipient
                  lang.LanguageTag.StartsWith(currentLang + "-"));
 
         SelectedLanguageIndex = cultureList.Count > 0 ? Math.Max(0, selectedCultureIndex) : -1;
+
+        // Initialize the plot palettes
+        ScottPlot.Palette.GetPalettes().ToList().ForEach(x => PlotPalettes.Add(x.Name));
+        SelectedPlotPalette = _appSettings.SelectedPlotPalette;
 
         // Retrieve the properties from the AppSettings POCO
         _pocoSettings = typeof(AppSettings)

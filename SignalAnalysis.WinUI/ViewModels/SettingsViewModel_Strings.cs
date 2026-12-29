@@ -132,6 +132,10 @@ public partial class SettingsViewModel : ObservableRecipient
         }
         Theme = theme; // Re-assign to trigger property change
 
+        // Populate the derivative algorithms in the ComboBox
+
+        // Populate the integration algorithms in the ComboBox
+
         // Window size and position settings card
         StrWindowPosition = "StrWindowPosition".GetLocalized("Settings");
         StrWindowPositionHeader = "StrWindowPositionHeader".GetLocalized("Settings");

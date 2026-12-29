@@ -146,7 +146,11 @@
                         Description="{x:Bind ViewModel.StrPlotPaletteDescription}"
                         Header="{x:Bind ViewModel.StrPlotPaletteHeader}"
                         HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
-                    <Slider Minimum="1" Maximum="10" Value="{x:Bind ViewModel.PlotLineWidth, Mode=TwoWay}" />
+                    <ComboBox x:Name="plotPaletteCombo"
+                          AutomationProperties.Name="Plot palette"
+                          ItemsSource="{x:Bind ViewModel.PlotPalettes}"
+                          SelectedValue="{x:Bind ViewModel.SelectedPlotPalette, Mode=TwoWay}"
+                          Width="170"/>
                 </controls:SettingsCard>
                 <controls:SettingsCard x:Name="plotLineWidth"
                         Description="{x:Bind ViewModel.StrPlotLineWidthDescription}"
@@ -158,7 +162,7 @@
                         Description="{x:Bind ViewModel.StrPlotLegendDescription}"
                         Header="{x:Bind ViewModel.StrPlotLegendHeader}"
                         HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
-                    <Slider Minimum="1" Maximum="10" Value="{x:Bind ViewModel.PlotLineWidth, Mode=TwoWay}" />
+                    <ToggleSwitch IsOn="{x:Bind ViewModel.PlotLegend, Mode=TwoWay}" />
                 </controls:SettingsCard>
 
                 <!--Reset settings button-->
