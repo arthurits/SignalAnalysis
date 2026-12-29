@@ -90,6 +90,10 @@ public partial class SettingsViewModel : ObservableRecipient
     public partial string StrPlotPaletteHeader { get; set; } = string.Empty;
     [ObservableProperty]
     public partial string StrPlotPaletteDescription { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string StrPlotLegendHeader { get; set; } = string.Empty;
+    [ObservableProperty]
+    public partial string StrPlotLegendDescription { get; set; } = string.Empty;
 
 
     [ObservableProperty]
@@ -174,6 +178,8 @@ public partial class SettingsViewModel : ObservableRecipient
         StrPlotLineWidthDescription = "StrPlotLineWidthDescription".GetLocalized("Settings");
         StrPlotPaletteHeader = "StrPlotPaletteHeader".GetLocalized("Settings");
         StrPlotPaletteDescription = "StrPlotPaletteDescription".GetLocalized("Settings");
+        StrPlotLegendHeader = "StrPlotLegendHeader".GetLocalized("Settings");
+        StrPlotLegendDescription = "StrPlotLegendDescription".GetLocalized("Settings");
 
         // Reset button
         StrResetButton = "StrResetButton".GetLocalized("Settings");

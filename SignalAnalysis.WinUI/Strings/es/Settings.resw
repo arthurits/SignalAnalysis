@@ -123,6 +123,12 @@
   <data name="StrNumericalAlgorithms" xml:space="preserve">
     <value>Métodos de cálculo</value>
   </data>
+  <data name="StrPlotLegendDescription" xml:space="preserve">
+    <value>Mostrar la leyenda en los gráficos</value>
+  </data>
+  <data name="StrPlotLegendHeader" xml:space="preserve">
+    <value>Leyenda</value>
+  </data>
   <data name="StrPlotLineWidthDescription" xml:space="preserve">
     <value>Establece el grosor de las líneas de los gráficos</value>
   </data>

@@ -142,6 +142,25 @@
                 <!-- Plot view -->
                 <TextBlock Text="{Binding StrPlotView}" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0, 12, 0, 0"/>
 
+                <controls:SettingsCard x:Name="plotPalette"
+                        Description="{x:Bind ViewModel.StrPlotPaletteDescription}"
+                        Header="{x:Bind ViewModel.StrPlotPaletteHeader}"
+                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                    <Slider Minimum="1" Maximum="10" Value="{x:Bind ViewModel.PlotLineWidth, Mode=TwoWay}" />
+                </controls:SettingsCard>
+                <controls:SettingsCard x:Name="plotLineWidth"
+                        Description="{x:Bind ViewModel.StrPlotLineWidthDescription}"
+                        Header="{x:Bind ViewModel.StrPlotLineWidthHeader}"
+                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                    <Slider Minimum="1" Maximum="10" Value="{x:Bind ViewModel.PlotLineWidth, Mode=TwoWay}" />
+                </controls:SettingsCard>
+                <controls:SettingsCard x:Name="plotLegend"
+                        Description="{x:Bind ViewModel.StrPlotLegendDescription}"
+                        Header="{x:Bind ViewModel.StrPlotLegendHeader}"
+                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                    <Slider Minimum="1" Maximum="10" Value="{x:Bind ViewModel.PlotLineWidth, Mode=TwoWay}" />
+                </controls:SettingsCard>
+
                 <!--Reset settings button-->
                 <Button x:Name="BtnReset"
                         Margin="{StaticResource SmallTopMargin}"

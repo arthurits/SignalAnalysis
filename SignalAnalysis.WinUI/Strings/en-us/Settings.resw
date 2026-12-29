@@ -123,6 +123,12 @@
   <data name="StrNumericalAlgorithms" xml:space="preserve">
     <value>Numerical algorithms</value>
   </data>
+  <data name="StrPlotLegendDescription" xml:space="preserve">
+    <value>Show plot legend</value>
+  </data>
+  <data name="StrPlotLegendHeader" xml:space="preserve">
+    <value>Legend</value>
+  </data>
   <data name="StrPlotLineWidthDescription" xml:space="preserve">
     <value>Sets the plots' line width</value>
   </data>
