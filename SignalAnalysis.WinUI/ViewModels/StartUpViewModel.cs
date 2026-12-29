@@ -87,7 +87,8 @@ public partial class StartUpViewModel: ObservableRecipient
         // Initialize the dictionary with setting names and their corresponding handlers
         _settingHandlers = new Dictionary<string, Action<object?>>
         {
-            [nameof(AppSettings.ShowBoxPlot)] = OnShowBoxPlotChanged
+            [nameof(AppSettings.ShowBoxPlot)] = OnShowBoxPlotChanged,
+            [nameof(AppSettings.SelectedPlotPalette)] = OnSelectedPlotPaletteChanged
         };
         _settingsService.SettingChanged -= OnSettingsChanged;
         _settingsService.SettingChanged += OnSettingsChanged;

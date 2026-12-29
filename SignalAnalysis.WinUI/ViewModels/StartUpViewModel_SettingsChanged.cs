@@ -22,4 +22,16 @@ public partial class StartUpViewModel : ObservableRecipient
             ShowBoxPlot = showBoxPlot;
         }
     }
+
+    private void OnSelectedPlotPaletteChanged(object? newValue)
+    {
+        if (newValue is string paletteName)
+        {
+            var palette = ScottPlot.Palette.GetPalettes().FirstOrDefault(p => p.Name == paletteName);
+            if (palette != null)
+            {
+                SelectedPlotPalette = palette;
+            }
+        }
+    }
 }
