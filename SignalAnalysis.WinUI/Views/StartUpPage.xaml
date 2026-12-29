@@ -145,7 +145,8 @@
                                                       PlotTitle="{x:Bind ViewModel.StrBoxPlotTitle}"
                                                       XAxisTitle="{x:Bind ViewModel.StrBoxPlotXAxisTitle}"
                                                       YAxisTitle="{x:Bind ViewModel.StrBoxPlotYAxisTitle}"
-                                                      Visibility="{x:Bind ViewModel.ShowBoxPlot, Mode=OneWay}">
+                                                      Visibility="{x:Bind ViewModel.ShowBoxPlot, Mode=OneWay}"
+                                                      PlotPalette="{x:Bind ViewModel.SelectedPlotPalette}">
                                 </controls:BoxPlotView>
                             </Grid>
                         </Border>
