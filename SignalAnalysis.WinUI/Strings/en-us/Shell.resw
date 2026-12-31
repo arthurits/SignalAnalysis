@@ -124,7 +124,7 @@
     <value>About this softwarre</value>
   </data>
   <data name="StrAppDisplayName" xml:space="preserve">
-    <value>TitleBar app name</value>
+    <value>Signal analysis</value>
   </data>
   <data name="StrSettingsItem" xml:space="preserve">
     <value>Settings</value>
@@ -133,10 +133,10 @@
     <value>Program settings</value>
   </data>
   <data name="StrStartUpItem" xml:space="preserve">
-    <value>Start up page</value>
+    <value>Analysis</value>
   </data>
   <data name="StrStartUpToolTip" xml:space="preserve">
-    <value>Start up tool tip</value>
+    <value>Waveform signal analysis</value>
   </data>
   <data name="StrTitleUnion" xml:space="preserve">
     <value>-</value>
