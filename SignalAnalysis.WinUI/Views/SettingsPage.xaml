@@ -166,8 +166,10 @@
                 <controls:SettingsExpander x:Name="computeEntropy"
                         Description="{x:Bind ViewModel.StrComputeEntropyDescription}"
                         Header="{x:Bind ViewModel.StrComputeEntropyHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
                         IsExpanded="True">
+                    <controls:SettingsExpander.HeaderIcon>
+                        <ImageIcon Source="/Assets/Settings_Entropy_Serif.svg"/>
+                    </controls:SettingsExpander.HeaderIcon>
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeEntropy, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                     <controls:SettingsExpander.Items>
                         <controls:SettingsCard x:Name="cardEntropyThreshold"
