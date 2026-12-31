@@ -56,7 +56,7 @@
                                     helpers:NavigationHelper.NavigateTo="SignalAnalysis.ViewModels.StartUpViewModel"
                                     ToolTipService.ToolTip="{Binding StrStartUpToolTip}">
                     <NavigationViewItem.Icon>
-                        <ImageIcon Source="/Assets/Shell_StartUp.svg"/>
+                        <ImageIcon Source="/Assets/Shell_Waveform.svg"/>
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
             </NavigationView.MenuItems>
