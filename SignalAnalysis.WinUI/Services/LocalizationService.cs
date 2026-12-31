@@ -16,7 +16,7 @@ namespace SignalAnalysis.Services;
 
 public class LocalizationService : ILocalizationService
 {
-    private readonly ResourceLoader _resourceLoader;
+    //private readonly ResourceLoader _resourceLoader;
     private readonly ResourceManager _resourceManager;
     private ResourceContext _resourceContext;
     //private readonly Windows.ApplicationModel.Resources.Core.ResourceContext _defaultContextForCurrentView;
@@ -52,7 +52,7 @@ public class LocalizationService : ILocalizationService
 
     public LocalizationService()
     {
-        _resourceLoader = new();
+        //_resourceLoader = new();
         _resourceManager = new();
         _resourceContext = _resourceManager.CreateResourceContext();
         //_defaultContextForCurrentView = Windows.ApplicationModel.Resources.Core.ResourceContext.GetForCurrentView();
@@ -62,16 +62,16 @@ public class LocalizationService : ILocalizationService
 
     public string GetString(string key)
     {
-        return _resourceLoader.GetString(key);
+        //return _resourceLoader.GetString(key);
 
-        //// Obtener el ResourceMap principal (puedes usar GetSubtree para mapas concretos)
-        //var mainMap = _resourceManager.MainResourceMap;
+        // Obtener el ResourceMap principal (puedes usar GetSubtree para mapas concretos)
+        var mainMap = _resourceManager.MainResourceMap;
 
-        //// La clave suele ser "Resources/<resourceName>" o "<FileName>/<resourceName>"
-        //// Ajusta el path según la ubicación de tu .resw
-        //var entry = mainMap.TryGetValue(key);
+        // La clave suele ser "Resources/<resourceName>" o "<FileName>/<resourceName>"
+        // Ajusta el path según la ubicación de tu .resw
+        var entry = mainMap.TryGetValue(key);
 
-        //return entry?.ValueAsString ?? string.Empty;
+        return entry?.ValueAsString ?? string.Empty;
     }
 
     public string GetString(string key, string resourceMap)
