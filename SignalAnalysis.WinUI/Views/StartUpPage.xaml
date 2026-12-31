@@ -108,7 +108,7 @@
                                         <StackPanel x:Name="plotSeriesPanel"
                                                 Orientation="Horizontal"
                                                 Margin="8,0,0,0">
-                                            <Image Source="/Assets/Series.svg"
+                                            <Image Source="/Assets/Analysis_Series.svg"
                                                ToolTipService.ToolTip="{x:Bind ViewModel.StrButtonPlotSeriesToolTip}"
                                                Margin="0,0,8,0"
                                                Width="16"

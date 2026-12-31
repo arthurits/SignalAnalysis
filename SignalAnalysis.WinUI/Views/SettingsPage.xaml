@@ -78,31 +78,39 @@
 
                 <controls:SettingsCard x:Name="computeDescriptiveStatistics"
                     Description="{x:Bind ViewModel.StrComputeDescriptiveStatisticsDescription}"
-                    Header="{x:Bind ViewModel.StrComputeDescriptiveStatisticsHeader}"
-                    HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                    Header="{x:Bind ViewModel.StrComputeDescriptiveStatisticsHeader}">
+                    <controls:SettingsCard.HeaderIcon>
+                        <ImageIcon Source="/Assets/Settings_Statistics.svg"/>
+                    </controls:SettingsCard.HeaderIcon>
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeDescriptiveStatistics, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                 </controls:SettingsCard>
 
                 <controls:SettingsCard x:Name="showBoxPlot"
                         Description="{x:Bind ViewModel.StrShowBoxPlotDescription}"
                         Header="{x:Bind ViewModel.StrShowBoxPlotHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
-                                       IsEnabled="{x:Bind ViewModel.ComputeDescriptiveStatistics, Mode=OneWay}">
+                        IsEnabled="{x:Bind ViewModel.ComputeDescriptiveStatistics, Mode=OneWay}">
+                        <controls:SettingsCard.HeaderIcon>
+                            <ImageIcon Source="/Assets/Settings_Statistics_BoxPlot.svg"/>
+                        </controls:SettingsCard.HeaderIcon>
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ShowBoxPlot, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                 </controls:SettingsCard>
 
                 <controls:SettingsExpander x:Name="computeDerivative"
                         Description="{x:Bind ViewModel.StrComputeDerivativeDescription}"
                         Header="{x:Bind ViewModel.StrComputeDerivativeHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
-                                           IsExpanded="True">
+                        IsExpanded="True">
+                    <controls:SettingsExpander.HeaderIcon>
+                        <ImageIcon Source="/Assets/Settings_Derivate_01.svg"/>
+                    </controls:SettingsExpander.HeaderIcon>
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeDerivative, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                     <controls:SettingsExpander.Items>
                         <controls:SettingsCard x:Name="computeDerivativeAlgorithm"
                         Description="{x:Bind ViewModel.StrComputeDerivativeAlgorithmDescription}"
                         Header="{x:Bind ViewModel.StrComputeDerivativeAlgorithmHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
-                                           IsEnabled="{x:Bind ViewModel.ComputeDerivative, Mode=OneWay}">
+                        IsEnabled="{x:Bind ViewModel.ComputeDerivative, Mode=OneWay}">
+                            <controls:SettingsCard.HeaderIcon>
+                                <ImageIcon Source="/Assets/Settings_Derivate_Algorithm.svg"/>
+                            </controls:SettingsCard.HeaderIcon>
                             <ComboBox x:Name="plotDerivativeCombo"
                               AutomationProperties.Name="Derivative method"
                               ItemsSource="{x:Bind ViewModel.StrDifferentiationAlgorithms}"
@@ -115,15 +123,19 @@
                 <controls:SettingsExpander x:Name="computeIntegration"
                         Description="{x:Bind ViewModel.StrComputeIntegrationDescription}"
                         Header="{x:Bind ViewModel.StrComputeIntegrationHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
-                                           IsExpanded="True">
+                        IsExpanded="True">
+                    <controls:SettingsExpander.HeaderIcon>
+                        <ImageIcon Source="/Assets/Settings_Integral.svg"/>
+                    </controls:SettingsExpander.HeaderIcon>
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeIntegral, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                     <controls:SettingsExpander.Items>
                         <controls:SettingsCard x:Name="computeIntegrationAlgorithm"
                             Description="{x:Bind ViewModel.StrComputeIntegrationAlgorithmDescription}"
                             Header="{x:Bind ViewModel.StrComputeIntegrationAlgorithmHeader}"
-                            HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
                             IsEnabled="{x:Bind ViewModel.ComputeIntegral, Mode=OneWay}">
+                            <controls:SettingsCard.HeaderIcon>
+                                <ImageIcon Source="/Assets/Settings_Integral_Algorithm.svg"/>
+                            </controls:SettingsCard.HeaderIcon>
                             <ComboBox x:Name="plotIntegrationCombo"
                                   AutomationProperties.Name="Integration method"
                                   ItemsSource="{x:Bind ViewModel.StrIntegrationAlgorithms}"
@@ -135,23 +147,29 @@
 
                 <controls:SettingsCard x:Name="computeFractalDimension"
                         Description="{x:Bind ViewModel.StrComputeFractalDimensionDescription}"
-                        Header="{x:Bind ViewModel.StrComputeFractalDimensionHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                        Header="{x:Bind ViewModel.StrComputeFractalDimensionHeader}">
+                    <controls:SettingsCard.HeaderIcon>
+                        <ImageIcon Source="/Assets/Settings_FractalDimension_Serif.svg"/>
+                    </controls:SettingsCard.HeaderIcon>
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeFractalDimension, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                 </controls:SettingsCard>
 
                 <controls:SettingsCard x:Name="computeFourierTransform"
                         Description="{x:Bind ViewModel.StrComputeFourierTransformDescription}"
-                        Header="{x:Bind ViewModel.StrComputeFourierTransformHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                        Header="{x:Bind ViewModel.StrComputeFourierTransformHeader}">
+                    <controls:SettingsCard.HeaderIcon>
+                        <ImageIcon Source="/Assets/Settings_Fourier.svg"/>
+                    </controls:SettingsCard.HeaderIcon>
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeFourierTransform, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                 </controls:SettingsCard>
 
                 <controls:SettingsExpander x:Name="computeEntropy"
                         Description="{x:Bind ViewModel.StrComputeEntropyDescription}"
                         Header="{x:Bind ViewModel.StrComputeEntropyHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
-                                           IsExpanded="True">
+                        IsExpanded="True">
+                    <controls:SettingsExpander.HeaderIcon>
+                        <ImageIcon Source="/Assets/Settings_Entropy_Serif.svg"/>
+                    </controls:SettingsExpander.HeaderIcon>
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeEntropy, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                     <controls:SettingsExpander.Items>
                         <controls:SettingsCard x:Name="cardEntropyThreshold"
@@ -178,7 +196,7 @@
                         Description="{x:Bind ViewModel.StrPlotPaletteDescription}"
                         Header="{x:Bind ViewModel.StrPlotPaletteHeader}">
                         <controls:SettingsCard.HeaderIcon>
-                            <ImageIcon Source="/Assets/ColorPaletteIcon.svg"/>
+                            <ImageIcon Source="/Assets/Settings_ColorPalette.svg"/>
                         </controls:SettingsCard.HeaderIcon>
                     <ComboBox x:Name="plotPaletteCombo"
                           AutomationProperties.Name="Plot palette"
