@@ -123,15 +123,19 @@
                 <controls:SettingsExpander x:Name="computeIntegration"
                         Description="{x:Bind ViewModel.StrComputeIntegrationDescription}"
                         Header="{x:Bind ViewModel.StrComputeIntegrationHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
                         IsExpanded="True">
+                    <controls:SettingsExpander.HeaderIcon>
+                        <ImageIcon Source="/Assets/Settings_Integral.svg"/>
+                    </controls:SettingsExpander.HeaderIcon>
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeIntegral, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                     <controls:SettingsExpander.Items>
                         <controls:SettingsCard x:Name="computeIntegrationAlgorithm"
                             Description="{x:Bind ViewModel.StrComputeIntegrationAlgorithmDescription}"
                             Header="{x:Bind ViewModel.StrComputeIntegrationAlgorithmHeader}"
-                            HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
                             IsEnabled="{x:Bind ViewModel.ComputeIntegral, Mode=OneWay}">
+                            <controls:SettingsCard.HeaderIcon>
+                                <ImageIcon Source="/Assets/Settings_Integral_Algorithm.svg"/>
+                            </controls:SettingsCard.HeaderIcon>
                             <ComboBox x:Name="plotIntegrationCombo"
                                   AutomationProperties.Name="Integration method"
                                   ItemsSource="{x:Bind ViewModel.StrIntegrationAlgorithms}"
@@ -143,8 +147,10 @@
 
                 <controls:SettingsCard x:Name="computeFractalDimension"
                         Description="{x:Bind ViewModel.StrComputeFractalDimensionDescription}"
-                        Header="{x:Bind ViewModel.StrComputeFractalDimensionHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                        Header="{x:Bind ViewModel.StrComputeFractalDimensionHeader}">
+                    <controls:SettingsCard.HeaderIcon>
+                        <ImageIcon Source="/Assets/Settings_FractalDimension_Serif.svg"/>
+                    </controls:SettingsCard.HeaderIcon>
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeFractalDimension, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                 </controls:SettingsCard>
 
