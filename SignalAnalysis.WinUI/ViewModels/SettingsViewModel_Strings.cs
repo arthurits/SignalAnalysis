@@ -17,8 +17,10 @@ public partial class SettingsViewModel : ObservableRecipient
     [ObservableProperty]
     public partial string StrThemeOptions { get; set; } = string.Empty;
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(WindowSizeDescription))]
     public partial string StrWindowSize { get; set; } = string.Empty;
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(WindowPositionDescription))]
     public partial string StrWindowPosition { get; set; } = string.Empty;
     [ObservableProperty]
     public partial string StrWindowPositionHeader { get; set; } = string.Empty;
