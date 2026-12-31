@@ -139,19 +139,28 @@ public class LocalizationService : ILocalizationService
     /// <param name="notifyLanguageChanged"><see langword="True"/> if the <see href="LanguageChanged"> event is invoked after the language change</param>
     public void SetAppLanguage(string languageCode, string invariantCulture = "en", bool notifyLanguageChanged =  true)
     {
+        var newLanguage = !string.IsNullOrWhiteSpace(languageCode)
+            ? languageCode
+            : invariantCulture;
+
         if (languageCode != CurrentLanguage)
         {
             // Update the current language only if it has changed
             CurrentLanguage = languageCode;
 
             // Set the primary language. This value is used to access the app's resources.
-            Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = languageCode != string.Empty ? languageCode : invariantCulture;
+            //Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = languageCode != string.Empty ? languageCode : invariantCulture;
             //Windows.ApplicationModel.Resources.Core.ResourceContext.GetForCurrentView().Reset();
             //Windows.ApplicationModel.Resources.Core.ResourceContext.GetForViewIndependentUse().Reset();
+            Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = newLanguage;
 
             // Set the current thread's UI culture to the new language
             Thread.CurrentThread.CurrentUICulture = new CultureInfo(CurrentLanguage);
             Thread.CurrentThread.CurrentCulture = Thread.CurrentThread.CurrentUICulture;
+
+            // Reset the resource context to ensure that the new language is used for resource lookups
+            _resourceContext = _resourceManager.CreateResourceContext();
+            _resourceContext.QualifierValues["Language"] = CurrentLanguage;
         }
 
         // If requested, notify subscribers that the language has changed
