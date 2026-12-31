@@ -98,15 +98,19 @@
                 <controls:SettingsExpander x:Name="computeDerivative"
                         Description="{x:Bind ViewModel.StrComputeDerivativeDescription}"
                         Header="{x:Bind ViewModel.StrComputeDerivativeHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
                         IsExpanded="True">
+                    <controls:SettingsExpander.HeaderIcon>
+                        <ImageIcon Source="/Assets/Settings_Derivate_01.svg"/>
+                    </controls:SettingsExpander.HeaderIcon>
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeDerivative, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                     <controls:SettingsExpander.Items>
                         <controls:SettingsCard x:Name="computeDerivativeAlgorithm"
                         Description="{x:Bind ViewModel.StrComputeDerivativeAlgorithmDescription}"
                         Header="{x:Bind ViewModel.StrComputeDerivativeAlgorithmHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
                         IsEnabled="{x:Bind ViewModel.ComputeDerivative, Mode=OneWay}">
+                            <controls:SettingsCard.HeaderIcon>
+                                <ImageIcon Source="/Assets/Settings_Derivate_Algorithm.svg"/>
+                            </controls:SettingsCard.HeaderIcon>
                             <ComboBox x:Name="plotDerivativeCombo"
                               AutomationProperties.Name="Derivative method"
                               ItemsSource="{x:Bind ViewModel.StrDifferentiationAlgorithms}"
