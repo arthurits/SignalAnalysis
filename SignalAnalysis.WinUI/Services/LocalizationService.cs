@@ -4,6 +4,7 @@ using ScottPlot.Colormaps;
 using SignalAnalysis.Contracts.Services;
 using SignalAnalysis.Helpers;
 using SignalAnalysis.Models;
+using System.Collections.Immutable;
 using System.Globalization;
 using System.Reflection;
 using Windows.ApplicationModel;
@@ -18,7 +19,32 @@ public class LocalizationService : ILocalizationService
     //private readonly ResourceLoader _resourceLoader;
     private readonly ResourceManager _resourceManager;
     //private readonly Windows.ApplicationModel.Resources.Core.ResourceContext _defaultContextForCurrentView;
-    
+
+    // Application string resource languages exposed in the Settings UI.
+    // These values match the app resource folders under Strings.
+    // They are independent from generated .mui output folders configured in the project file.
+    private static readonly ImmutableArray<string> _supportedResourceLanguages =
+    [
+        "en-US",
+        "es"
+    ];
+
+    /// <summary>
+    /// Gets the application string resource languages exposed by the Settings UI.
+    /// </summary>
+    /// <remarks>
+    /// Runtime folder discovery is not used because the source <c>Strings</c> folders
+    /// are not copied to the build output. Application string resources are compiled
+    /// into the generated PRI resource index.
+    /// </remarks>
+    /// <returns>
+    /// The list of supported application resource language tags.
+    /// </returns>
+    private static ImmutableArray<string> GetSupportedResourceLanguages()
+    {
+        return _supportedResourceLanguages;
+    }
+
     public string CurrentLanguage { get; private set; }
 
     public event EventHandler? LanguageChanged;
