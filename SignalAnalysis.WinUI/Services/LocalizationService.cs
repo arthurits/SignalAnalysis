@@ -113,24 +113,6 @@ public class LocalizationService : ILocalizationService
         return result != null ? result.ValueAsString : string.Empty;
     }
 
-    //private void DumpResourceMaps()
-    //{
-    //    var rm = new ResourceManager();
-    //    var mainMap = rm.MainResourceMap;
-
-    //    foreach (var key in mainMap.Keys)
-    //    {
-    //        Debug.WriteLine(key);
-    //    }
-
-    //    // Para ver las claves dentro de un subtree
-    //    var subtree = mainMap.GetSubtree("Resources");
-    //    foreach (var k in subtree.Keys)
-    //    {
-    //        Debug.WriteLine(k);
-    //    }
-    //}
-
     /// <summary>
     /// Sets the application language by updating the primary language override. Notifies subscribers of the language change by invoking the <see href="LanguageChanged"> event.
     /// </summary>
@@ -255,63 +237,6 @@ public class LocalizationService : ILocalizationService
             }
             return null;
         }
-    }
-
-    public async Task<IEnumerable<CultureOption>> GetLanguagesFromPackageAsync(string resourceFolderName = "Strings")
-    {
-        var result = new List<CultureOption>();
-        var unique = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-        // Carpeta raíz del paquete
-        StorageFolder installed = Package.Current.InstalledLocation;
-
-        // Intentar abrir la carpeta "Strings" (puede variar según tu estructura)
-        StorageFolder? stringsFolder = null;
-        try
-        {
-            stringsFolder = await installed.GetFolderAsync(resourceFolderName);
-        }
-        catch
-        {
-            // No existe la carpeta Strings; devolver vacío o usar otra ruta
-            return result;
-        }
-
-        // Enumerar subcarpetas (cada una suele ser un language tag)
-        var subfolders = await stringsFolder.GetFoldersAsync();
-        foreach (var folder in subfolders)
-        {
-            var tag = folder.Name; // p.ej. "es-ES" o "en"
-            if (string.IsNullOrWhiteSpace(tag)) continue;
-
-            try
-            {
-                var ci = CultureInfo.GetCultureInfo(tag);
-                if (unique.Add(ci.Name))
-                {
-                    result.Add(new CultureOption
-                    {
-                        LanguageTag = ci.Name,
-                        DisplayName = ci.DisplayName
-                    });
-                }
-            }
-            catch (CultureNotFoundException)
-            {
-                // Si no es un tag de cultura válido, puedes ignorarlo o añadirlo crudo
-                if (unique.Add(tag))
-                {
-                    result.Add(new CultureOption
-                    {
-                        LanguageTag = tag,
-                        DisplayName = tag
-                    });
-                }
-            }
-        }
-
-        // Orden opcional
-        return result.OrderBy(r => r.DisplayName).ToList();
     }
 
     private bool TryGetCultureInfo(string language, out CultureInfo? culture)
