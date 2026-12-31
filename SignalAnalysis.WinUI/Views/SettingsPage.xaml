@@ -78,16 +78,20 @@
 
                 <controls:SettingsCard x:Name="computeDescriptiveStatistics"
                     Description="{x:Bind ViewModel.StrComputeDescriptiveStatisticsDescription}"
-                    Header="{x:Bind ViewModel.StrComputeDescriptiveStatisticsHeader}"
-                    HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                    Header="{x:Bind ViewModel.StrComputeDescriptiveStatisticsHeader}">
+                    <controls:SettingsCard.HeaderIcon>
+                        <ImageIcon Source="/Assets/Settings_Statistics.svg"/>
+                    </controls:SettingsCard.HeaderIcon>
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeDescriptiveStatistics, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                 </controls:SettingsCard>
 
                 <controls:SettingsCard x:Name="showBoxPlot"
                         Description="{x:Bind ViewModel.StrShowBoxPlotDescription}"
                         Header="{x:Bind ViewModel.StrShowBoxPlotHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
-                                       IsEnabled="{x:Bind ViewModel.ComputeDescriptiveStatistics, Mode=OneWay}">
+                        IsEnabled="{x:Bind ViewModel.ComputeDescriptiveStatistics, Mode=OneWay}">
+                        <controls:SettingsCard.HeaderIcon>
+                            <ImageIcon Source="/Assets/Settings_Statistics_BoxPlot.svg"/>
+                        </controls:SettingsCard.HeaderIcon>
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ShowBoxPlot, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                 </controls:SettingsCard>
 
@@ -95,14 +99,14 @@
                         Description="{x:Bind ViewModel.StrComputeDerivativeDescription}"
                         Header="{x:Bind ViewModel.StrComputeDerivativeHeader}"
                         HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
-                                           IsExpanded="True">
+                        IsExpanded="True">
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeDerivative, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                     <controls:SettingsExpander.Items>
                         <controls:SettingsCard x:Name="computeDerivativeAlgorithm"
                         Description="{x:Bind ViewModel.StrComputeDerivativeAlgorithmDescription}"
                         Header="{x:Bind ViewModel.StrComputeDerivativeAlgorithmHeader}"
                         HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
-                                           IsEnabled="{x:Bind ViewModel.ComputeDerivative, Mode=OneWay}">
+                        IsEnabled="{x:Bind ViewModel.ComputeDerivative, Mode=OneWay}">
                             <ComboBox x:Name="plotDerivativeCombo"
                               AutomationProperties.Name="Derivative method"
                               ItemsSource="{x:Bind ViewModel.StrDifferentiationAlgorithms}"
@@ -116,7 +120,7 @@
                         Description="{x:Bind ViewModel.StrComputeIntegrationDescription}"
                         Header="{x:Bind ViewModel.StrComputeIntegrationHeader}"
                         HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
-                                           IsExpanded="True">
+                        IsExpanded="True">
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeIntegral, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                     <controls:SettingsExpander.Items>
                         <controls:SettingsCard x:Name="computeIntegrationAlgorithm"
@@ -151,7 +155,7 @@
                         Description="{x:Bind ViewModel.StrComputeEntropyDescription}"
                         Header="{x:Bind ViewModel.StrComputeEntropyHeader}"
                         HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}"
-                                           IsExpanded="True">
+                        IsExpanded="True">
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeEntropy, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                     <controls:SettingsExpander.Items>
                         <controls:SettingsCard x:Name="cardEntropyThreshold"
