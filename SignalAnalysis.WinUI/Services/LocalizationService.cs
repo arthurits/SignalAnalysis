@@ -1,16 +1,8 @@
-﻿using Microsoft.Windows.AI.Text;
-using Microsoft.Windows.ApplicationModel.Resources;
-using ScottPlot.Colormaps;
+﻿using Microsoft.Windows.ApplicationModel.Resources;
 using SignalAnalysis.Contracts.Services;
-using SignalAnalysis.Helpers;
 using SignalAnalysis.Models;
 using System.Collections.Immutable;
 using System.Globalization;
-using System.Reflection;
-using Windows.ApplicationModel;
-using Windows.Foundation.Collections;
-using Windows.Globalization;
-using Windows.Storage;
 
 namespace SignalAnalysis.Services;
 
