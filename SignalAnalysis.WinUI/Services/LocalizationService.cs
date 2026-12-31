@@ -177,7 +177,11 @@ public class LocalizationService : ILocalizationService
     /// <param name="invariantCulture"><see langword="True"/> if the invariant culture is added as the first element in the returned list</param>
     /// <param name="loopAllKeys"><see langword="True"/> if the looping should be done for all keys in <paramref name="resourceFileName"/>, <see langword="false"/> if only the first key in <paramref name="resourceFileName"/> is used to look for the defined languages </param>
     /// <param name="targetCulture">The culture used to create the returned list</param>
-    /// <returns>List containing all the languages used in the <paramref name="resourceFileName"/></returns>
+    /// <returns>List containing all the languages and the the invariant culture, if requested, defined in the <paramref name="resourceFileName"/></returns>
+    /// <remarks>
+    /// The invariant culture is always added as the first element in the returned list if <paramref name="invariantCulture"/> is <see langword="true"/>. The invariant culture is not defined in the resource files, but it is always available in the application.
+    /// <paramref name="resourceFileName"/> and <paramref name="loopAllKeys"/> are currently preserved for compatibility and possible future use, but language discovery is now based on _supportedLanguages.
+    /// </remarks>
     public IEnumerable<CultureOption> GetAvailableLanguages(
         string resourceFileName = "Shell",
         bool invariantCulture = true,
@@ -187,142 +191,55 @@ public class LocalizationService : ILocalizationService
         var languages = new List<CultureOption>();
         //var resourceManager = Windows.ApplicationModel.Resources.Core.ResourceManager.Current;
         //var resourceMap = resourceManager.MainResourceMap;
-        var resourceMap = _resourceManager.MainResourceMap.TryGetSubtree("About");
-        var uniqueLanguages = new HashSet<string>();
-        
-        // Use the current UI culture if the parameter is not set
+        //var resourceMap = _resourceManager.MainResourceMap.TryGetSubtree("About");
+        var uniqueLanguages = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
         targetCulture ??= Thread.CurrentThread.CurrentUICulture;
-        Thread.CurrentThread.CurrentUICulture = targetCulture; // Set the current thread's UI culture to the target culture
-        //Thread.CurrentThread.CurrentCulture = targetCulture;
 
-        // Inspect available resources in folder
-        //var resourceKeys = resourceMap.Keys.Where(k => k.StartsWith(resourceFileName)).ToList();
-        var resourceKeys = new List<string>();
-        for (uint i = 0; i < resourceMap.ResourceCount; i++)
+        var previousUICulture = Thread.CurrentThread.CurrentUICulture;
+        var previousCulture = Thread.CurrentThread.CurrentCulture;
+
+        try
         {
-            var kvp = resourceMap.GetValueByIndex(i); // KeyValuePair<TKey, TValue>
-            if (kvp.Key.StartsWith(resourceFileName, StringComparison.OrdinalIgnoreCase))
-            {
-                resourceKeys.Add(kvp.Key);
-            }
-        }
+            Thread.CurrentThread.CurrentUICulture = targetCulture;
+            Thread.CurrentThread.CurrentCulture = targetCulture;
 
-        for (uint i = 0; i < resourceMap.ResourceCount; i++)
-        { 
-            var kvp = resourceMap.GetValueByIndex(i);
-            var named = resourceMap.TryGetValue(kvp.Key);
-            foreach (var candidate in named.QualifierValues)
+            if (invariantCulture)
             {
-                    if (string.Equals(candidate.Key, "Language", StringComparison.OrdinalIgnoreCase))
+                var culture = CultureInfo.InvariantCulture;
+
+                if (uniqueLanguages.Add(culture.Name))
+                {
+                    languages.Add(new CultureOption
                     {
-                        var tag = candidate.Value; // p.ej. "es-ES"
-                                                   // normalizar y añadir a langs
-                    var cultureOption = createCultureOption(tag);
-                    if (cultureOption is not null)
-                    {
-                        languages.Add(cultureOption);
-                    }
+                        DisplayName = culture.DisplayName,
+                        LanguageTag = culture.Name
+                    });
+                }
+            }
+
+            // MRT Core ResourceMap in Windows App SDK does not expose the same dictionary-style
+            // enumeration APIs that were available in Windows.ApplicationModel.Resources.Core.
+            // Therefore, supported languages are defined explicitly in _supportedLanguages.
+            foreach (var language in GetSupportedResourceLanguages())
+            {
+                var cultureOption = createCultureOption(language);
+
+                if (cultureOption is not null)
+                {
+                    languages.Add(cultureOption);
                 }
             }
         }
-
-        if (RuntimeHelper.IsMSIX)
+        finally
         {
-            // Si la app se ejecuta como MSIX, se pueden obtener los idiomas disponibles inspeccionando las carpetas de recursos
-            var test = GetLanguagesFromPackageAsync();
-            //result.AddRange(languages);
-        }
-        else
-        {
-            // Si no es MSIX, se puede usar el método tradicional (aunque no siempre es fiable)
-            var test = GetAvailableLanguagesUnpackaged();
-            //result.AddRange(languages);
-        }
-        
-
-        if (invariantCulture)
-        {
-            var cultureOption = createCultureOption(string.Empty);
-            if (cultureOption is not null) { languages.Add(cultureOption); }
-
-            //var culture = CultureInfo.InvariantCulture;
-            //if (uniqueLanguages.Add(culture.Name))
-            //{
-            //    languages.Add(new CultureOption
-            //    {
-            //        DisplayName = culture.DisplayName,  // This will be "Invariant Language (Invariant Country)" and does not change with the UI culture
-            //        LanguageTag = culture.Name
-            //    });
-            //}
+            Thread.CurrentThread.CurrentUICulture = previousUICulture;
+            Thread.CurrentThread.CurrentCulture = previousCulture;
         }
 
-        //if (loopAllKeys)
-        //{
-        //    // This option should be used when keys might contain differente languages or qualifiers.
-        //    foreach (var key in resourceKeys)
-        //    {
-        //        var qualifiers = resourceMap[key].Candidates
-        //            .SelectMany(c => c.Qualifiers)
-        //            .Where(q => q.QualifierName == "Language")
-        //            .Select(q => CultureInfo.GetCultureInfo(q.QualifierValue).Name)   // Normalizes the name to CultureInfo format (especially regarding upper and lower case)
-        //            .Distinct()
-        //            .ToList();
+        return languages;
 
-        //        foreach (var language in qualifiers)
-        //        {
-        //            var cultureOption = createCultureOption(language);
-        //            if (cultureOption is not null)
-        //            {
-        //                languages.Add(cultureOption);
-        //            }
-        //            //if (TryGetCultureInfo(language, out var culture))
-        //            //{
-        //            //    if (uniqueLanguages.Add(language))
-        //            //    {
-        //            //        languages.Add(new CultureOption
-        //            //        {
-        //            //            DisplayName = culture?.DisplayName ?? string.Empty,
-        //            //            LanguageTag = language
-        //            //        });
-        //            //    }
-        //            //}
-        //        }
-        //    }
-        //}
-        //else
-        //{    // This is much faster than iterating through all keys, but it assumes that the first key is representative of all the available languages.
-        //    var firstKey = resourceKeys.FirstOrDefault();
-        //    if (!string.IsNullOrEmpty(firstKey))
-        //    {
-        //        var qualifiers = resourceMap[firstKey].Candidates
-        //            .SelectMany(c => c.Qualifiers)
-        //            .Where(q => q.QualifierName == "Language")
-        //            .Select(q => CultureInfo.GetCultureInfo(q.QualifierValue).Name) // Normalizes the name to CultureInfo format (especially regarding upper and lower case)
-        //            .Distinct()
-        //            .ToList();
-
-        //        foreach (var language in qualifiers)
-        //        {
-        //            var cultureOption = createCultureOption(language);
-        //            if (cultureOption is not null)
-        //            {
-        //                languages.Add(cultureOption);
-        //            }
-        //            //if (TryGetCultureInfo(language, out var culture))
-        //            //{
-        //            //    if (uniqueLanguages.Add(language))
-        //            //    {
-        //            //        languages.Add(new CultureOption
-        //            //        {
-        //            //            DisplayName = culture?.DisplayName ?? string.Empty,
-        //            //            LanguageTag = language
-        //            //        });
-        //            //    }
-        //            //}
-        //        }
-        //    }
-        //}
-
+        // Local function to create a CultureOption if the language is valid and unique
         CultureOption? createCultureOption(string language)
         {
             if (TryGetCultureInfo(language, out var culture))
@@ -338,8 +255,6 @@ public class LocalizationService : ILocalizationService
             }
             return null;
         }
-
-        return languages;
     }
 
     public async Task<IEnumerable<CultureOption>> GetLanguagesFromPackageAsync(string resourceFolderName = "Strings")
