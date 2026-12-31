@@ -196,7 +196,7 @@
                         Description="{x:Bind ViewModel.StrPlotPaletteDescription}"
                         Header="{x:Bind ViewModel.StrPlotPaletteHeader}">
                         <controls:SettingsCard.HeaderIcon>
-                            <ImageIcon Source="/Assets/ColorPaletteIcon.svg"/>
+                            <ImageIcon Source="/Assets/Settings_ColorPalette.svg"/>
                         </controls:SettingsCard.HeaderIcon>
                     <ComboBox x:Name="plotPaletteCombo"
                           AutomationProperties.Name="Plot palette"
