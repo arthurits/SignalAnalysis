@@ -156,8 +156,10 @@
 
                 <controls:SettingsCard x:Name="computeFourierTransform"
                         Description="{x:Bind ViewModel.StrComputeFourierTransformDescription}"
-                        Header="{x:Bind ViewModel.StrComputeFourierTransformHeader}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE8FC;}">
+                        Header="{x:Bind ViewModel.StrComputeFourierTransformHeader}">
+                    <controls:SettingsCard.HeaderIcon>
+                        <ImageIcon Source="/Assets/Settings_Fourier.svg"/>
+                    </controls:SettingsCard.HeaderIcon>
                     <ToggleSwitch IsOn="{x:Bind ViewModel.ComputeFourierTransform, Mode=TwoWay}" OnContent="{x:Bind ViewModel.StrActivate}" OffContent="{x:Bind ViewModel.StrDeactivate}"/>
                 </controls:SettingsCard>
 
