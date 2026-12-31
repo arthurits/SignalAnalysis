@@ -16,8 +16,9 @@ namespace SignalAnalysis.Services;
 
 public class LocalizationService : ILocalizationService
 {
-    //private readonly ResourceLoader _resourceLoader;
+    private readonly ResourceLoader _resourceLoader;
     private readonly ResourceManager _resourceManager;
+    private ResourceContext _resourceContext;
     //private readonly Windows.ApplicationModel.Resources.Core.ResourceContext _defaultContextForCurrentView;
 
     // Application string resource languages exposed in the Settings UI.
@@ -51,8 +52,9 @@ public class LocalizationService : ILocalizationService
 
     public LocalizationService()
     {
-        //_resourceLoader = new();
+        _resourceLoader = new();
         _resourceManager = new();
+        _resourceContext = _resourceManager.CreateResourceContext();
         //_defaultContextForCurrentView = Windows.ApplicationModel.Resources.Core.ResourceContext.GetForCurrentView();
         //CurrentLanguage = ApplicationLanguages.Languages[0];
         CurrentLanguage = Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride ?? Windows.System.UserProfile.GlobalizationPreferences.Languages[0];
@@ -60,23 +62,41 @@ public class LocalizationService : ILocalizationService
 
     public string GetString(string key)
     {
-        //return _resourceLoader.GetString(key);
+        return _resourceLoader.GetString(key);
 
-        // Obtener el ResourceMap principal (puedes usar GetSubtree para mapas concretos)
-        var mainMap = _resourceManager.MainResourceMap;
+        //// Obtener el ResourceMap principal (puedes usar GetSubtree para mapas concretos)
+        //var mainMap = _resourceManager.MainResourceMap;
 
-        // La clave suele ser "Resources/<resourceName>" o "<FileName>/<resourceName>"
-        // Ajusta el path según la ubicación de tu .resw
-        var entry = mainMap.TryGetValue(key);
+        //// La clave suele ser "Resources/<resourceName>" o "<FileName>/<resourceName>"
+        //// Ajusta el path según la ubicación de tu .resw
+        //var entry = mainMap.TryGetValue(key);
 
-        return entry?.ValueAsString ?? string.Empty;
+        //return entry?.ValueAsString ?? string.Empty;
     }
 
     public string GetString(string key, string resourceMap)
     {
+        //var subTree = _resourceManager.MainResourceMap.TryGetSubtree(resourceMap);
+        //var result = subTree?.TryGetValue(key);
+        //return result != null ? result.ValueAsString : string.Empty;
+
+        if (string.IsNullOrWhiteSpace(key) || string.IsNullOrWhiteSpace(resourceMap))
+        {
+            return string.Empty;
+        }
+
         var subTree = _resourceManager.MainResourceMap.TryGetSubtree(resourceMap);
-        var result = subTree?.TryGetValue(key);
-        return result != null ? result.ValueAsString : string.Empty;
+
+        if (subTree is null)
+        {
+            return key;
+        }
+
+        var result = subTree.TryGetValue(key, _resourceContext);
+
+        return result is not null && (result.ValueAsString is not null)
+            ? result.ValueAsString
+            : key;
     }
 
     public string GetString(string key, string resourceMap, CultureInfo culture)
