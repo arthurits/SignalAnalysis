@@ -124,7 +124,7 @@
     <value>Información sobre el programa</value>
   </data>
   <data name="StrAppDisplayName" xml:space="preserve">
-    <value>Nombre de la aplicación en TitleBar</value>
+    <value>Análisis de señales</value>
   </data>
   <data name="StrSettingsItem" xml:space="preserve">
     <value>Configuración</value>
@@ -133,10 +133,10 @@
     <value>Configuración de la aplicación</value>
   </data>
   <data name="StrStartUpItem" xml:space="preserve">
-    <value>Página inicial</value>
+    <value>Análisis</value>
   </data>
   <data name="StrStartUpToolTip" xml:space="preserve">
-    <value>Página inicial tool tip</value>
+    <value>Análisis de señales</value>
   </data>
   <data name="StrTitleUnion" xml:space="preserve">
     <value>-</value>
