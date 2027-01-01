@@ -73,7 +73,7 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
     <PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1" />
     <PackageReference Include="ScottPlot.WinUI" Version="5.1.59" />
-    <PackageReference Include="WinUIEx" Version="2.9.0" />
+    <PackageReference Include="WinUIEx" Version="2.10.0" />
   </ItemGroup>
   <ItemGroup>
     <Page Update="Controls\BoxPlotView.xaml">
