@@ -8,16 +8,18 @@
     xmlns:behaviors="using:SignalAnalysis.Behaviors"
     xmlns:i="using:Microsoft.Xaml.Interactivity"
     xmlns:viewmodel="using:SignalAnalysis.ViewModels"
-    xmlns:animatedvisuals="using:Microsoft.UI.Xaml.Controls.AnimatedVisuals"
+    xmlns:controls="using:SignalAnalysis.Controls"
     Loaded="OnLoaded"
     d:DataContext="{d:DesignInstance Type=viewmodel:ShellViewModel, IsDesignTimeCreatable=False}"
     mc:Ignorable="d">
 
     <Grid RowDefinitions="Auto, *">
-        <TitleBar
+        <controls:CustomTitleBar
             x:Name="AppTitleBar"
             Title="{Binding MainWindowService.Title, Mode=TwoWay}"
             Height="{Binding ElementName=NavigationViewControl, Path=CompactPaneLength}"
+            TitleFontSize="14"
+            IconSize="24"
             IsHitTestVisible="True"
             VerticalAlignment="Top"
             IsBackButtonVisible="True"
@@ -25,10 +27,10 @@
             BackRequested="TitleBar_BackRequested"
             IsPaneToggleButtonVisible="True"
             PaneToggleRequested="TitleBar_PaneToggleRequested">
-            <TitleBar.IconSource>
+            <controls:CustomTitleBar.IconSource>
                 <ImageIconSource ImageSource="/Assets/AppLogo.ico" />
-            </TitleBar.IconSource>
-            <!--<TitleBar.LeftHeader>
+            </controls:CustomTitleBar.IconSource>
+            <!--<controls:CustomTitleBar.LeftHeader>
                 <Button Click="TitleBar_PaneToggleRequested"
                     Background="Transparent"
                     BorderThickness="0"
@@ -41,8 +43,8 @@
                         </Image.Source>
                     </Image>
                 </Button>
-            </TitleBar.LeftHeader>-->
-        </TitleBar>
+            </controls:CustomTitleBar.LeftHeader>-->
+        </controls:CustomTitleBar>
 
         <NavigationView
             x:Name="NavigationViewControl"
