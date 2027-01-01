@@ -30,9 +30,13 @@
 
     <Thickness x:Key="NavigationViewContentGridBorderThickness">1,1,0,0</Thickness>
     <CornerRadius x:Key="NavigationViewContentGridCornerRadius">8,0,0,0</CornerRadius>
-    <Thickness x:Key="NavigationViewContentMargin">0,48,0,0</Thickness>
-    <Thickness x:Key="NavigationViewHeaderMargin">56,34,0,0</Thickness>
-    <Thickness x:Key="NavigationViewPageContentMargin">56,24,56,0</Thickness>
+    <!-- Modified from 0,48,0,0 a 0,0,0,0 Because TitleBar has its own row inside a grid -->
+    <Thickness x:Key="NavigationViewContentMargin">0,0,0,0</Thickness>
+    <!-- Margin around the page header title (Left, Top, Right, Bottom). Default: 56,34,0,0.
+     Note: NavigationView's internal HeaderContent has a 48px MinHeight, which adds ~12px below the text. -->
+    <Thickness x:Key="NavigationViewHeaderMargin">56,24,0,0</Thickness>
+    <!-- Margin between the header container and the navigated page Frame (Left, Top, Right, Bottom). Default: 56,24,56,0 -->
+    <Thickness x:Key="NavigationViewPageContentMargin">56,12,56,0</Thickness>
 
     <Thickness x:Key="MenuBarContentMargin">36,24,36,0</Thickness>
 
