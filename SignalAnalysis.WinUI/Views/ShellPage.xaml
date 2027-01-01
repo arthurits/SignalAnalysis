@@ -47,6 +47,7 @@
         <NavigationView
             x:Name="NavigationViewControl"
             Grid.Row="1"
+            IsTitleBarAutoPaddingEnabled="False"
             IsBackButtonVisible="Collapsed"
             IsPaneToggleButtonVisible="False"
             SelectedItem="{x:Bind ViewModel.Selected, Mode=OneWay}"
