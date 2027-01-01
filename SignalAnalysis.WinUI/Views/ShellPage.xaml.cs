@@ -1,11 +1,9 @@
-﻿using SignalAnalysis.Contracts.Services;
-using SignalAnalysis.Helpers;
-using SignalAnalysis.ViewModels;
-
-using Microsoft.UI.Xaml;
+﻿using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
-
+using SignalAnalysis.Contracts.Services;
+using SignalAnalysis.Helpers;
+using SignalAnalysis.ViewModels;
 using Windows.System;
 
 namespace SignalAnalysis.Views;
@@ -94,6 +92,8 @@ public sealed partial class ShellPage : Page
     }
 
     private void TitleBar_PaneToggleRequested(Microsoft.UI.Xaml.Controls.TitleBar sender, object args) => NavigationViewControl.IsPaneOpen = !NavigationViewControl.IsPaneOpen;
+
+    private void TitleBar_PaneToggleRequested(object sender, RoutedEventArgs e) => NavigationViewControl.IsPaneOpen = !NavigationViewControl.IsPaneOpen;
 
     private void Page_Unloaded(object sender, RoutedEventArgs e) => ViewModel?.NavigationViewService.UnregisterEvents();
 

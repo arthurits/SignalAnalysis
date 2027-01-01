@@ -8,6 +8,7 @@
     xmlns:behaviors="using:SignalAnalysis.Behaviors"
     xmlns:i="using:Microsoft.Xaml.Interactivity"
     xmlns:viewmodel="using:SignalAnalysis.ViewModels"
+    xmlns:animatedvisuals="using:Microsoft.UI.Xaml.Controls.AnimatedVisuals"
     Loaded="OnLoaded"
     d:DataContext="{d:DesignInstance Type=viewmodel:ShellViewModel, IsDesignTimeCreatable=False}"
     mc:Ignorable="d">
@@ -27,13 +28,26 @@
             <TitleBar.IconSource>
                 <ImageIconSource ImageSource="/Assets/AppLogo.ico" />
             </TitleBar.IconSource>
+            <!--<TitleBar.LeftHeader>
+                <Button Click="TitleBar_PaneToggleRequested"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Padding="8">
+                    <Image x:Name="HamburgerIcon"
+                       Width="24" 
+                       Height="24">
+                        <Image.Source>
+                            <SvgImageSource UriSource="ms-appx:///Assets/Shell_NavigationHamburger.svg" />
+                        </Image.Source>
+                    </Image>
+                </Button>
+            </TitleBar.LeftHeader>-->
         </TitleBar>
 
         <NavigationView
             x:Name="NavigationViewControl"
             Grid.Row="1"
             IsBackButtonVisible="Collapsed"
-            IsBackEnabled="{x:Bind ViewModel.IsBackEnabled, Mode=OneWay}"
             IsPaneToggleButtonVisible="False"
             SelectedItem="{x:Bind ViewModel.Selected, Mode=OneWay}"
             IsSettingsVisible="False"
